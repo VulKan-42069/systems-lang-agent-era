@@ -1,7 +1,7 @@
 # Systems Programming in the Agent Era: Blood, Rattle, Rust, Java, and C++
 
 **Author:** Amir Hafizi Bin Musa (Universiti Teknologi MARA (UiTM), Malaysia)  
-**Email:** `amirhafizi443@gmail.com` · **Web:** https://yiorzhe.dev · **ORCID:** `0009-0001-8174-054X`  
+**Web:** https://yiorzhe.dev · **ORCID:** [`0009-0001-8174-054X`](https://orcid.org/0009-0001-8174-054X)  
 **Manuscript PDF:** [`paper/Systems_Lang_Agent_Era_2026.pdf`](paper/Systems_Lang_Agent_Era_2026.pdf) (12 pages, arXiv `cs.PL`/`cs.SE` & Diamond Open Access ready)
 
 ## Study Highlights
