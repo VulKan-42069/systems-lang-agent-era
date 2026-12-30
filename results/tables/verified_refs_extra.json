@@ -1,0 +1,81 @@
+{
+  "mokhov2018build": {
+    "title": "Build systems \u00e0 la carte",
+    "authors": [
+      "Mokhov, Andrey",
+      "Mitchell, Neil",
+      "Peyton Jones, Simon"
+    ],
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2018,
+    "volume": "2",
+    "issue": "ICFP",
+    "page": "1-29",
+    "doi": "10.1145/3236774"
+  },
+  "demoura2021lean4": {
+    "title": "The Lean 4 Theorem Prover and Programming Language",
+    "authors": [
+      "Moura, Leonardo de",
+      "Ullrich, Sebastian"
+    ],
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2021,
+    "volume": null,
+    "issue": null,
+    "page": "625-635",
+    "doi": "10.1007/978-3-030-79876-5_37"
+  },
+  "chen2021codex": {
+    "title": "Evaluating Large Language Models Trained on Code",
+    "authors": [
+      "Mark Chen",
+      "Jerry Tworek",
+      "Heewoo Jun",
+      "Qiming Yuan",
+      "Henrique Ponde de Oliveira Pinto",
+      "Jared Kaplan"
+    ],
+    "year": 2021,
+    "arxiv": "2107.03374"
+  },
+  "jimenez2024swebench": {
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "authors": [
+      "Carlos E. Jimenez",
+      "John Yang",
+      "Alexander Wettig",
+      "Shunyu Yao",
+      "Kexin Pei",
+      "Ofir Press"
+    ],
+    "year": 2023,
+    "arxiv": "2310.06770"
+  },
+  "hui2024qwen25coder": {
+    "title": "Qwen2.5-Coder Technical Report",
+    "authors": [
+      "Binyuan Hui",
+      "Jian Yang",
+      "Zeyu Cui",
+      "Jiaxi Yang",
+      "Dayiheng Liu",
+      "Lei Zhang"
+    ],
+    "year": 2024,
+    "arxiv": "2409.12186"
+  },
+  "yang2025qwen3": {
+    "title": "Qwen3 Technical Report",
+    "authors": [
+      "An Yang",
+      "Anfeng Li",
+      "Baosong Yang",
+      "Beichen Zhang",
+      "Binyuan Hui",
+      "Bo Zheng"
+    ],
+    "year": 2025,
+    "arxiv": "2505.09388"
+  }
+}

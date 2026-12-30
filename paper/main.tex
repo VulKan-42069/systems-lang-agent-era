@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+\sloppy
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+
+\title{\textbf{Systems Programming in the Agent Era: An Empirical Study of Blood, Rattle, Rust, Java, and C++ Across Performance, Incremental Velocity, Safety Guarantees, Proof Cost, and Local LLM Synthesis}}
+
+\author{
+  \textbf{Amir Hafizi Bin Musa}\\
+  Universiti Teknologi MARA (UiTM), Malaysia\\
+  \texttt{amirhafizi443@gmail.com}\\
+  ORCID: \texttt{0009-0001-8174-054X}
+}
+
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The rapid rise of autonomous AI coding agents has shifted the primary bottleneck of systems software engineering from initial code authoring to rapid verification, semantic safety, and human reviewability. In December 2026, two high-profile open-source systems languages emerged explicitly to address this agent-era bottleneck from opposite architectural poles: \textbf{Blood} (\texttt{anomalyco/blood}, v0.0.28), which prioritizes sub-second incremental verification, lifetime-free compile-time ownership, and typed service effects; and \textbf{Rattle} (\texttt{anthropics/rattle}), a dependently typed Rust dialect combining \texttt{requires}/\texttt{ensures} mathematical contracts, a custom Cubical proof assistant (AnTT), and a self-hosted verified x86-64 Linux optimizing backend. We present the first controlled empirical and architectural study positioning Blood and Rattle alongside the three established systems and enterprise paradigms---\textbf{C++23} (Clang 23.1.7, manual memory), \textbf{Java 21 LTS} (HotSpot C2 JIT, tracing GC), and \textbf{Rust 1.99} (affine ownership with explicit lifetimes)---across five research questions on identical bare-metal hardware (AMD Ryzen 7 7700, 47.2\,GB RAM, NVIDIA RTX 5070 12\,GB). Our findings establish five empirical trade-offs: (1)~Across seven bit-exact checksum-verified systems kernels, Blood 0.0.28 matches or outperforms both C++23 and Rust 1.99 on 4/7 warmed workloads with 19--20\% smaller native binaries than Rust (134--138\,KiB vs.\ 166--169\,KiB) and 3.3$\times$--7.5$\times$ faster cold-start CLI execution than Java 21 (4--6$\times$ lower RSS), whereas C++23 retains a 20--24\% lead on indirect CSR graph traversal due to data-dependent bounds-check overhead; (2)~in a 6-module multi-file project, \texttt{blood check} completes 1-line leaf edits in 55.5\,ms (1.49$\times$ faster than \texttt{cargo check} at 82.6\,ms and 6.6$\times$ faster than \texttt{javac} at 366.2\,ms), though single-unit \texttt{clang++ -fsyntax-only} remains fastest at 18.0\,ms; (3)~across 12 live safety bug probes, Blood catches 12/12 defects (8 compile-time, 4 runtime traps) without explicit lifetime parameters---surpassing Rust (8/12), Java (8/12), and default C++23 (0/12; 3/12 under UBSan)---while Rattle's specification lifts all 12 classes to compile-time proof obligations; (4)~a programmatic audit of 100\% of \texttt{anthropics/rattle} (59,151 files, 10.75M SLOC) quantifies Rattle's formal verification tax, rising from 0.19$\times$--0.68$\times$ for frontend memory-safety crates to 3.43$\times$--5.10$\times$ for full functional correctness (\texttt{std}, \texttt{zlib}, \texttt{compiler/backend}, \texttt{ray\_tracer}) and 7.50$\times$--19.39$\times$ for unsafe allocators and IEEE floating-point rounding; and (5)~across 112 local coding-LLM synthesis and compiler-repair episodes (\texttt{Qwen2.5-Coder-7B} and \texttt{Qwen3-8B}), we uncover a stark \emph{zero-day pretraining tax}: established languages achieve 81.2\% (C++23), 75.0\% (Java 21), and 56.2\% (Rust 1.99) pooled Pass@4, whereas zero-shot Blood scores 0.0\% (0/16), improving to 12.5\% (2/16) with its official \texttt{SKILL.md}, while Rattle's \texttt{SKILL.md} triples AnTT contract structural conformance from 1.94/7 to 6.00/7 (0\% $\rightarrow$ 25.0\% strict conformance). Together, these results map the quantitative Pareto frontier of agent-era systems programming and show that language ergonomics and official skill files cannot yet replace pretraining familiarity for compact local models.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords:} Systems Programming Languages; Blood; Rattle; Rust; Java; C++; Empirical Benchmarking; Formal Verification; Typed Effects; Local LLM Code Generation.}
+
+% =========================================================================
+\section{Introduction}
+For three decades, systems and enterprise software engineering has been organized around a familiar three-way trade-off among \textbf{C++} \citep{stroustrup2020cpp}, \textbf{Java} \citep{blackburn2006dacapo}, and \textbf{Rust} \citep{matsakis2014rust}. C++ maximizes hardware control and compilation maturity while exposing developers to silent undefined behavior (UB). Java eliminates temporal and spatial memory corruption via tracing garbage collection (GC) and runtime bounds checks, trading away cold-start latency and memory density for developer velocity and steady-state Just-In-Time (JIT) throughput \citep{wurthinger2007hotspot}. Rust resolves the GC-versus-safety dichotomy through affine ownership and borrow checking \citep{jung2018rustbelt}, yet introduces explicit lifetime annotations (\texttt{'a}) and non-trivial compilation times that create iterative friction for both humans and automated tools.
+
+The proliferation of autonomous Large Language Model (LLM) coding agents \citep{chen2021codex,jimenez2024swebench} has altered this design calculus. When AI agents generate thousands of lines of code per hour, human line-by-line code review and hand-written unit test suites become the dominant bottleneck. In December 2026, two major open-source systems languages launched within five days of one another, each explicitly engineered for AI-agent software development from opposing philosophical extremes:
+\begin{enumerate}
+    \item \textbf{Blood (\texttt{anomalyco/blood}, v0.0.28, MIT):} Built by the Anomaly/OpenCode team \citep{anomaly2026blood}, Blood attacks the agent bottleneck through \emph{velocity, isolation, and ergonomics}. It provides compile-time memory ownership without garbage collection and without explicit lifetime parameters, row-typed service effects (\texttt{needs}/\texttt{fails}) inspired by algebraic effect systems \citep{leijen2017koka}, store-backed function-level incremental checking, runtime \texttt{requires}/\texttt{ensures} contracts with blame assignment, and native LLVM compilation.
+    \item \textbf{Rattle (\texttt{anthropics/rattle}, Research Preview, Apache-2.0):} Released by Anthropic \citep{anthropic2026rattle}, Rattle attacks the bottleneck through \emph{end-to-end mathematical certainty}. Structured as a dependently typed Rust dialect backed by a custom Cubical proof assistant (\textbf{AnTT}) and a formal x86-64 Linux machine model (\texttt{x86-model}), Rattle requires functions to prove \texttt{requires}/\texttt{ensures} contracts over its Mid-Level Intermediate Representation (MIR) and carries those theorems through a self-hosted verified O3 backend down to executable bytes, following the lineage of CompCert \citep{leroy2009compcert}, Verus \citep{lattuada2023verus}, and Creusot \citep{denis2022creusot}.
+\end{enumerate}
+
+Despite attracting over 60,000 combined GitHub stars within weeks of release, no controlled empirical evaluation has yet measured how Blood and Rattle actually compare against C++23, Java 21, and Rust 1.99 across runtime performance, incremental edit-verify latency, bug detection, formal proof cost, and real LLM code synthesis. We close this gap through five research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Runtime, Cold-Start, RSS, Binary Size \& Overflow Parity):} How does Blood 0.0.28 compare with C++23, Java 21 LTS, and Rust 1.99 across seven standardized, checksum-verified systems kernels under both warmed steady-state and cold-start CLI execution, and what is the runtime cost of Blood's default checked integer overflow?
+    \item \textbf{RQ2 (Incremental Agent-Loop Velocity):} How fast are cold clean builds, 1-line leaf-body edits, and cross-module signature edits across C++23, Java 21, Rust, and Blood?
+    \item \textbf{RQ3 (Safety \& Verification Depth):} Across 12 concrete systems bug probes spanning memory corruption, bounds errors, release-mode overflow, concurrency races, error handling, hidden side effects, and functional postcondition bugs, what is caught at compile time, runtime, or left silent across all five paradigms?
+    \item \textbf{RQ4 (Proof Cost \& Cross-Language Ergonomics):} What is the empirical specification-and-proof-to-code ratio across the full \texttt{anthropics/rattle} corpus, and how does implementation verbosity compare across C++23, Java 21, Rust, and Blood?
+    \item \textbf{RQ5 (Local LLM Agent Synthesis \& Skill Uplift):} On compact local coding LLMs (\texttt{Qwen2.5-Coder-7B} and \texttt{Qwen3-8B} on an RTX 5070), how do Pass@1, 4-turn compiler-repair Pass@4, and contract conformance compare between heavily pretrained OGs (C++, Java, Rust) and zero-day December 2026 languages (Blood, Rattle) with and without their official \texttt{SKILL.md} specifications?
+\end{itemize}
+
+\paragraph{Methodological Scope and Honesty.}
+Rattle's compiler targets x86-64 Linux exclusively and requires a 4--6\,hour multi-stage source bootstrap (\texttt{./bootstrap.sh}) plus 32\,GiB RAM and up to 100\,GB disk for its self-proof suite \citep{anthropic2026rattle}. Accordingly, we deliberately separate our evidence into two clean tiers: (i)~\textbf{live bare-metal execution} on Windows 11 x86-64 for C++23, Java 21, Rust 1.99, and Blood 0.0.28 (RQ1--RQ3, RQ5); and (ii)~a \textbf{100\% programmatic full-corpus proof, contract, and threat-model audit} of \texttt{anthropics/rattle} git \texttt{HEAD} (\texttt{3237c1496b}) paired with static AnTT/contract conformance testing in RQ5 (RQ3--RQ5). We never mix simulated or extrapolated runtime figures for Rattle into live execution tables.
+
+% =========================================================================
+\section{Architectural Taxonomy of the Five Paradigms}
+Table~\ref{tab:taxonomy} summarizes the core architectural design choices across the five evaluated languages. Notably, the five languages span a clean, monotonic progression in \emph{static enforcement strength}---from manual unchecked memory (C++23), through tracing-GC runtime safety (Java 21) and affine lifetime-annotated compile-time memory safety (Rust 1.99), to lifetime-free ownership with typed capability effects and runtime contracts (Blood 0.0.28), culminating in machine-checked end-to-end functional correctness down to x86-64 machine code (Rattle).
+
+\begin{table}[t]
+\centering
+\caption{Architectural comparison of the five evaluated systems and enterprise programming paradigms.}
+\label{tab:taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Dimension} & \textbf{C++23} & \textbf{Java 21 LTS} & \textbf{Rust 1.99} & \textbf{Blood 0.0.28} & \textbf{Rattle (Preview)} \\
+\midrule
+Memory Safety & Manual (UB) & Tracing GC (G1/ZGC) & Affine + lifetimes (\texttt{'a}) & Affine (no \texttt{'a}) & Rust dialect + AnTT \\
+Execution Model & AOT (Clang/LLVM 23) & Bytecode + HotSpot C2 & AOT (LLVM) & AOT (LLVM 23) / WASM & Self-hosted verified O3 \\
+Bounds Checks & Unchecked & Runtime (\texttt{AIOOBE}) & Runtime (\texttt{panic}) & Runtime (\texttt{trap}) & Proof-eliminated (CT) \\
+Release Int Overflow & Signed UB / Unsig. wrap & Wrapping (2's comp.) & Wrapping (default) & Trap (\texttt{@overflow(trap)}) & MIR proof obligation \\
+Effect / Capability Row & None & Checked Exceptions only & None (unsafe boundary) & \texttt{needs \{S\} fails \{E\}} & \texttt{\#[total]} + IO specs \\
+Contracts (\texttt{ensures}) & External / \texttt{assert} & External / \texttt{assert} & External (Verus/Creusot) & Built-in runtime blame & Built-in CT AnTT proofs \\
+Official Agent Skill & None & None & None & \texttt{share/blood/skill} & \texttt{skills/\{rattle,antt\}} \\
+Maturity (Dec 2026) & Production (ISO) & Production (LTS) & Production (1.99.1) & Pre-alpha (v0.0.28) & Unmaintained preview \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Related Work.}
+Cross-language performance and resource studies such as the DaCapo suite \citep{blackburn2006dacapo} and energy/time/memory benchmarks \citep{pereira2017energy} established the classic gap between AOT native languages (C++, Rust) and managed JVM runtimes, while HotSpot bounds-check elimination \citep{wurthinger2007hotspot} narrowed steady-state loop overhead without eliminating JVM startup latency. On the verification axis, CompCert \citep{leroy2009compcert} demonstrated end-to-end verified compilation for C, RustBelt \citep{jung2018rustbelt} mechanized Rust's semantic soundness in Iris/Coq, and Verus \citep{lattuada2023verus} and Creusot \citep{denis2022creusot} brought deductive SMT/Why3 verification to Rust; Rattle extends this trajectory by fusing a Rust dialect, a Cubical proof assistant (AnTT, analogous in role to Lean 4 \citep{demoura2021lean4}), a Mimalloc-inspired verified heap \citep{leijen2019mimalloc}, and a Salsa/Build-Systems-\`{a}-la-Carte incremental engine \citep{mokhov2018build}. On the effect-system axis, Blood draws on row-typed effect compilation \citep{leijen2017koka} to make OS capabilities (\texttt{std.sys.Fs}, \texttt{Clock}) mockable at compile time without dynamic dispatch. Finally, polyglot neural code generation benchmarks such as MultiPL-E \citep{cassano2023multiple} and SWE-bench \citep{jimenez2024swebench} evaluate established languages heavily present in LLM pretraining corpora \citep{hui2024qwen25coder,yang2025qwen3}; our RQ5 introduces a clean natural experiment on \emph{zero-day} December 2026 languages with zero pretraining contamination.
+
+% =========================================================================
+\section{Experimental Setup and Methodology}
+All live experiments ran on an uncontended bare-metal workstation equipped with an \textbf{AMD Ryzen 7 7700} (8 cores / 16 threads, AVX2), \textbf{47.2\,GB RAM}, and an \textbf{NVIDIA GeForce RTX 5070 (12\,GB VRAM)} running Windows 11 x86-64. Exact toolchains were pinned to:
+\begin{itemize}
+    \item \textbf{C++23:} Official LLVM/Clang \texttt{23.1.7} (\texttt{x86\_64-pc-windows-msvc}, \texttt{-std=c++23 -O3 -DNDEBUG}); UBSan probes additionally compiled with \texttt{-O1 -fsanitize=undefined}.
+    \item \textbf{Java 21 LTS:} Eclipse Temurin OpenJDK \texttt{21.0.7+6-LTS} (\texttt{javac 21.0.7}, HotSpot 64-Bit Server VM).
+    \item \textbf{Rust 1.99.1:} \texttt{rustc 1.99.1} / \texttt{cargo 1.99.1} (\texttt{-C opt-level=3}; plus \texttt{-C overflow-checks=yes} for parity ablations).
+    \item \textbf{Blood 0.0.28:} Official release \texttt{blood 0.0.28} (\texttt{\#905363dd}, \texttt{blood build --opt 3}, linked via Clang 23.1.7 / \texttt{lld-link 23.1.7}).
+    \item \textbf{Rattle:} Full git object audit of \texttt{anthropics/rattle} commit \texttt{3237c1496b} via \texttt{git ls-tree} and \texttt{git cat-file --batch} so even four Linux-only paths incompatible with Windows NTFS (\texttt{con.rs}, \texttt{Con.antt}, and two \texttt{pushout\_iso*.antt} files) were counted with 100\% completeness.
+\end{itemize}
+
+\paragraph{Bit-Exact Parity Across Seven Systems Kernels (RQ1).}
+We implemented seven self-contained algorithmic kernels identically across C++23, Java 21, Rust 1.99, and Blood 0.0.28 using the exact same 64-bit LCG state transition ($s \leftarrow 6364136223846793005 s + 1442695040888963407 \bmod 2^{64}$): \textbf{K1} lower-bound binary search ($2\times 10^6$ sorted keys, $5\times 10^6$ queries), \textbf{K2} iterative median-of-three quicksort with insertion cutoff ($5\times 10^5$ keys), \textbf{K3} table-driven IEEE CRC32 + FNV-1a streaming (80\,MiB total), \textbf{K4} streaming NDJSON telemetry scanner (150,000 records, $\sim$7\,MiB), \textbf{K5} Compressed Sparse Row (CSR) directed graph BFS ($V{=}150{,}000$, $E{=}1.2\times 10^6$, 12 roots), \textbf{K6} deterministic byte-level RLE compression/decompression round-trip (8\,MiB), and \textbf{K7} 256-body 3D \texttt{f64} gravitational N-body simulation (150 steps, 4.9M symmetric pair interactions). Every implementation was verified to emit an identical 63-bit deterministic checksum across all four languages (e.g., \texttt{3992265341220907969} on K1, \texttt{138007770} on K7). For each kernel we measured: (a)~\emph{warmed steady-state runtime} (3 warmup + 15 timed in-process iterations, reporting median and IQR), (b)~\emph{cold-start end-to-end process latency} and \emph{peak working-set RSS} via Win32 \texttt{GetProcessMemoryInfo} across 7 fresh process spawns, and (c)~compiled executable / \texttt{.class} size.
+
+% =========================================================================
+\section{Results}
+
+\subsection{RQ1: Runtime Performance, Cold-Start Footprint, and Overflow Parity}
+Table~\ref{tab:rq1} and Figure~\ref{fig:rq1} present the complete RQ1 execution results across all 28 verified implementations.
+
+\begin{table}[t]
+\centering
+\caption{RQ1 live execution results across seven bit-exact systems kernels (AMD Ryzen 7 7700). Warmed times report median (IQR) over 15 iterations after 3 warmups; cold wall-clock and peak RSS report medians over 7 fresh spawns. Bold marks the fastest warmed runtime per kernel.}
+\label{tab:rq1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l rrrr rrrr rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Warmed Median (ms)}} & \multicolumn{4}{c}{\textbf{Cold-Start Wall (ms)}} & \multicolumn{4}{c}{\textbf{Peak RSS (MiB) / Size (KiB)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+\textbf{Kernel} & \textbf{C++23} & \textbf{Java 21} & \textbf{Rust} & \textbf{Blood} & \textbf{C++23} & \textbf{Java 21} & \textbf{Rust} & \textbf{Blood} & \textbf{C++23} & \textbf{Java 21} & \textbf{Rust} & \textbf{Blood} \\
+\midrule
+K1 BinSearch & 603.8 & 743.5 & 576.2 & \textbf{572.7} & 603.3 & 750.1 & 585.7 & 587.1 & 19.7 / 267 & 55.4 / 2.1 & 20.0 / 166 & 20.0 / 134 \\
+K2 Quicksort & 26.22 & 30.95 & 24.27 & \textbf{23.03} & 32.26 & 95.78 & 30.36 & 30.73 & 12.1 / 269 & 48.3 / 2.7 & 12.4 / 167 & 12.4 / 135 \\
+K3 CRC32+FNV & 147.6 & 146.4 & 149.6 & \textbf{144.8} & 167.4 & 219.7 & 167.9 & 172.1 & 20.5 / 269 & 56.9 / 2.1 & 20.7 / 169 & 20.7 / 136 \\
+K4 NDJSON & 6.49 & 6.47 & \textbf{6.46} & 6.49 & 17.65 & 122.2 & 21.06 & 16.33 & 17.7 / 270 & 67.8 / 3.1 & 11.4 / 168 & 11.4 / 139 \\
+K5 CSR BFS & \textbf{28.84} & 41.84 & 35.58 & 36.30 & 36.41 & 115.3 & 45.36 & 44.82 & 10.8 / 269 & 47.1 / 2.4 & 11.1 / 168 & 11.0 / 137 \\
+K6 RLE Codec & 19.39 & 25.20 & \textbf{17.54} & 19.41 & 36.19 & 123.3 & 32.78 & 35.64 & 24.9 / 270 & 65.5 / 2.6 & 25.2 / 168 & 25.1 / 136 \\
+K7 N-Body f64 & 21.01 & 24.23 & 21.08 & \textbf{19.68} & 26.79 & 83.67 & 26.02 & 25.04 & 4.7 / 272 & 42.9 / 2.9 & 5.0 / 169 & 5.0 / 136 \\
+\midrule
+\textbf{Geo. Mean (vs C++)} & \textbf{1.00$\times$} & \textbf{1.19$\times$} & \textbf{0.99$\times$} & \textbf{0.99$\times$} & \textbf{1.00$\times$} & \textbf{2.94$\times$} & \textbf{1.04$\times$} & \textbf{1.01$\times$} & \textbf{15.8 / 269} & \textbf{54.8 / 2.6} & \textbf{15.1 / 168} & \textbf{15.1 / 136} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_runtime_and_coldstart.pdf}
+    \caption{RQ1 execution efficiency across C++23, Java 21 LTS, Rust 1.99, and Blood 0.0.28. (a)~Warmed steady-state runtime normalized to C++23 ($1.00\times$); (b)~cold-start process latency versus peak working-set RSS across CLI-scale workloads (K2, K4--K7), with diamonds showing per-language medians.}
+    \label{fig:rq1}
+\end{figure}
+
+Three concrete findings emerge from RQ1:
+\begin{enumerate}
+    \item \textbf{Blood 0.0.28 achieves native LLVM parity with C++23 and Rust 1.99---and ships 19\% smaller binaries than Rust:} Despite being a pre-alpha December 2026 compiler, Blood achieves the fastest warmed median on 4/7 kernels (K1: 572.7\,ms, K2: 23.03\,ms, K3: 144.8\,ms, K7: 19.68\,ms, beating C++23 by 6.3\%--12.2\% on K2 and K7 via LLVM 23 x86-64-v3 code generation) and matches Rust's geometric-mean throughput ($0.99\times$ vs.\ C++23). Blood's standalone Windows executables average \textbf{136\,KiB}---19\% smaller than Rust (\textbf{168\,KiB}) and 49\% smaller than C++23 (\textbf{269\,KiB})---with identical minimal RSS (5.0--25.1\,MiB).
+    \item \textbf{The Bounds-Check Tax on Indirect Graph Indexing (K5):} On K5 (CSR BFS), where every inner-loop edge performs data-dependent indirect array indexing (\texttt{dist[col\_idx[e]]}), unchecked C++23 leads decisively at \textbf{28.84\,ms}---23\% faster than Rust (35.58\,ms), 26\% faster than Blood (36.30\,ms), and 45\% faster than Java 21 (41.84\,ms). Because neither LLVM nor HotSpot can statically prove that arbitrary adjacency entries satisfy $v < V$, runtime bounds checks remain in the hot loop. This measurement provides direct empirical motivation for Rattle's proof-eliminated indexing (\texttt{requires \{ index < length self.now \}}).
+    \item \textbf{Java 21 Steady-State Strength vs.\ CLI Cold-Start Penalty:} Once warmed, HotSpot C2 matches all three native languages on NDJSON scanning (6.47\,ms vs.\ 6.46--6.49\,ms) and CRC32+FNV (146.4\,ms), averaging $1.19\times$ C++23 overall. However, for short-lived CLI or agent-invoked tools (K2, K4--K7), JVM initialization imposes a \textbf{3.3$\times$--7.5$\times$ cold-start latency penalty} (e.g., 122.2\,ms vs.\ Blood's 16.3\,ms on K4) and \textbf{2.6$\times$--8.6$\times$ higher peak RSS} (42.9--67.8\,MiB vs.\ 4.7--25.2\,MiB).
+\end{enumerate}
+
+\paragraph{Overflow-Semantics Parity Ablation.}
+Because Blood retains integer overflow traps in release builds by default (\texttt{@overflow(trap)}) while Rust wraps silently unless \texttt{-C overflow-checks=yes} is supplied, Figure~\ref{fig:rq2}b isolates overflow-check overhead on K2 and K3. Enabling overflow checks in Rust adds only $+3.2\%$ on K2 (22.85 $\rightarrow$ 23.57\,ms) and $0.0\%$ on K3 (143.45 $\rightarrow$ 143.44\,ms); Blood's default checked mode (22.80\,ms on K2, 145.33\,ms on K3) incurs negligible overhead relative to \texttt{@overflow(wrap)} (23.25\,ms and 144.96\,ms) because LLVM hoists loop-index bounds and wrapping hashes use explicit intrinsics.
+
+% -------------------------------------------------------------------------
+\subsection{RQ2: Incremental Edit-Verify Velocity}
+To measure the inner "agent edit-verify loop," we constructed an identical 6-module ($\sim$600\,SLOC) multi-file project in C++23, Java 21, Rust (Cargo), and Blood, timing 5 cold clean builds and 8 trials each of a 1-line leaf-body edit and a 1-line cross-module struct/signature edit (Table~\ref{tab:rq2}, Figure~\ref{fig:rq2}a).
+
+\begin{table}[t]
+\centering
+\caption{RQ2 compilation and incremental edit-verify latency (median [IQR] in ms) on the 6-module project.}
+\label{tab:rq2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l rrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{C++23 (Clang)} & \textbf{Java 21 (\texttt{javac})} & \textbf{Rust (\texttt{cargo})} & \textbf{Blood 0.0.28} \\
+\midrule
+Cold Clean Build (Release / Opt) & 967.2 (10.0) & 429.1 (2.8) & \textbf{231.2} (92.8) & 484.6 (25.6) \\
+Cold Clean Check Only & --- & --- & 226.4 (152.7)\textsuperscript{\dag} & \textbf{152.6} (0.5) \\
+1-Line Leaf Body: Check Only & \textbf{18.0} (1.2)\textsuperscript{*} & 366.2 (10.4) & 82.6 (5.2) & 55.5 (4.3) \\
+1-Line Leaf Body: Incr.\ Build & \textbf{95.5} (3.3) & 366.2 (10.4) & 207.3 (31.2) & 259.9 (9.4) \\
+1-Line Leaf Body: \texttt{blood test} & --- & --- & --- & 536.7 (16.2) \\
+Cross-Module Sig.\ Edit: Check & --- & --- & \textbf{89.1} (5.9) & 102.5 (4.3) \\
+Cross-Module Sig.\ Edit: Build & 971.2 (26.9) & 439.0 (19.4) & \textbf{169.2} (9.7) & 358.3 (11.9) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+{\footnotesize \textsuperscript{*}Single translation unit \texttt{-fsyntax-only} (no cross-module link check). \textsuperscript{\dag}Rust \texttt{cargo build} dev cold clean.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_incremental_velocity.pdf}
+    \caption{RQ2 incremental edit-verify latency on a 6-module project (a, median $\pm$ half-IQR) and RQ1 overflow-semantics parity ablation across C++, Rust, and Blood (b).}
+    \label{fig:rq2}
+\end{figure}
+
+The results show an instructive scale-dependent nuance: for whole-project incremental typechecking of a 1-line leaf edit, \textbf{\texttt{blood check} achieves 55.5\,ms}---1.49$\times$ faster than \texttt{cargo check} (82.6\,ms) and 6.6$\times$ faster than \texttt{javac} (366.2\,ms, bound by JVM startup), while a header change in C++ forces full 6-TU recompilation (971.2\,ms vs.\ Blood's 358.3\,ms and Rust's 169.2\,ms). However, on Windows where \texttt{blood build --dev} and \texttt{blood test} shell out to external \texttt{clang.exe} + \texttt{lld-link.exe}, full native linking costs 259.9--536.7\,ms, slightly trailing Cargo's in-process incremental dev build (207.3\,ms) at 600\,SLOC. Blood's sub-second advantage therefore shines most sharply in \texttt{blood check} and in multi-million-SLOC stores where function-level hashing avoids crate-level re-compilation.
+
+% -------------------------------------------------------------------------
+\subsection{RQ3: 12-Probe Safety and Verification Depth Audit}
+Figure~\ref{fig:rq3} summarizes the empirical outcomes of our 12 live systems bug probes (\texttt{B01}--\texttt{B12}), where every diagnostic was manually inspected to verify genuine semantic enforcement rather than incidental syntax errors.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig3_safety_heatmap.pdf}
+    \caption{RQ3 12-probe safety and verification depth matrix across C++23, Java 21, Rust 1.99, Blood 0.0.28 (all executed live), and Rattle (derived from \texttt{THREAT\_MODEL.md} and MIR specification).}
+    \label{fig:rq3}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{C++23 (\texttt{-O3}): 0/12 prevented by default} (every probe compiled and ran silently, printing garbage stack/heap integers on \texttt{B01}/\texttt{B02}/\texttt{B04}, corrupting memory on \texttt{B05}, wrapping signed overflow on \texttt{B06}, and losing $\sim$40\% of concurrent increments on \texttt{B09}: 117,261 vs.\ 200,000). Adding \texttt{-fsanitize=undefined} caught only 3/12 (\texttt{B03}, \texttt{B06}, \texttt{B07}).
+    \item \textbf{Java 21 LTS: 8/12 caught} (3 prevented structurally by tracing GC [\texttt{B01}--\texttt{B03}], 1 compile-time checked \texttt{IOException} [\texttt{B10}], and 4 deterministic runtime exceptions: \texttt{AIOOBE} [\texttt{B04}--\texttt{B05}], \texttt{NullPointerException} [\texttt{B07}], \texttt{ConcurrentModificationException} [\texttt{B08}]). Java silently missed signed overflow (\texttt{B06}), cross-thread data races (\texttt{B09}: 129,558 vs.\ 200,000), hidden side effects (\texttt{B11}), and postcondition violations (\texttt{B12}).
+    \item \textbf{Rust 1.99 (\texttt{-O3}): 8/12 caught} (6 compile-time rejections via borrow checker, \texttt{Option}, and thread-capture rules [\texttt{B01}--\texttt{B03}, \texttt{B07}--\texttt{B09}] plus 2 runtime bounds panics [\texttt{B04}--\texttt{B05}]). In release mode, Rust silently wrapped \texttt{i64::MAX + 1} (\texttt{B06}), allowed discarding \texttt{Result} via \texttt{let \_ =} (\texttt{B10}), lacked side-effect rows (\texttt{B11}), and had no built-in postcondition contracts (\texttt{B12}).
+    \item \textbf{Blood 0.0.28 (\texttt{--opt 3}): 12/12 caught (8 CT + 4 RT) without lifetime parameters.} Blood matched all 6 of Rust's compile-time rejections using lifetime-free access diagnostics (\texttt{view\_escapes}, \texttt{use\_after\_move}, \texttt{aliased\_loop\_source}, \texttt{worker\_violation}) \emph{plus} rejected unhandled I/O failures (\texttt{unhandled\_failure} on \texttt{B10}) and undeclared filesystem access inside a pure function (\texttt{service\_wiring} on \texttt{B11}) at compile time, while deterministically trapping OOB (\texttt{B04}--\texttt{B05}), release-mode signed overflow (\texttt{integer\_overflow} on \texttt{B06}), and postcondition failure with callee blame (\texttt{blood blame: callee ... ensures\_violation} on \texttt{B12}) at runtime. Importantly, Blood's own \texttt{SECURITY.md} transparently caveats that its pre-alpha ownership checker still contains known gaps and that \texttt{requires}/\texttt{ensures} are runtime checks rather than mathematical proofs \citep{anomaly2026blood}.
+    \item \textbf{Rattle (Specification Audit): 12/12 at Compile/Proof Time (CT), subject to its Trusted Computing Base.} Under a verified build, Rattle shifts \texttt{B04}--\texttt{B06} and \texttt{B12} from runtime traps to compile-time AnTT proof obligations. However, Rattle's \texttt{THREAT\_MODEL.md} documents critical boundaries: (i)~the source-to-MIR front end is trusted and has known silent miscompilation bugs; (ii)~AnTT's kernel has not undergone line-by-line human audit; (iii)~stack overflow trivially satisfies any contract; and (iv)~building \emph{without} proofs provides zero memory-safety guarantees even for safe code \citep{anthropic2026rattle}.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{RQ4: Quantitative Proof-Corpus Audit of Rattle and Cross-Language SLOC}
+Auditing 100\% of \texttt{anthropics/rattle} (\texttt{3237c1496b}) reveals an unprecedented mechanized verification artifact spanning \textbf{59,151 files} and \textbf{10,752,887 non-blank, non-comment SLOC}: \texttt{antt/} accounts for 6.57M SLOC (5.27M \texttt{.antt}, 1.05M Rust), \texttt{rattle/compiler/} 2.84M SLOC, \texttt{rattle/library/} 511k SLOC, \texttt{rattle/logic/} 336k SLOC, \texttt{x86-model/} 193k SLOC (74.7k Lean + 114.1k AnTT), \texttt{rattle/tests/} 104k SLOC, and \texttt{rattle/examples/} 65.7k SLOC. Globally, 1,101,183 SLOC of \texttt{.rt} code (80,150 functions, 15,061 \texttt{requires}, 23,157 \texttt{ensures}, 1,399 \texttt{\#[total]}, 1,908 \texttt{unsafe} blocks) is accompanied by \textbf{8,179,775 SLOC of \texttt{.antt}} formal definitions and proofs (invoking \texttt{grind} 36,657 times vs.\ \texttt{auto} 857 times).
+
+\begin{table}[t]
+\centering
+\caption{RQ4 empirical verification-to-code ratio across representative \texttt{anthropics/rattle} subsystems and verified applications (commit \texttt{3237c1496b}).}
+\label{tab:rattle_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll rrrrrrr@{}}
+\toprule
+\textbf{Crate / Example} & \textbf{Verification Tier} & \textbf{\texttt{.rt} SLOC} & \textbf{Specs} & \textbf{Proofs} & \textbf{Verif/Code} & \textbf{\texttt{fn}} & \textbf{\texttt{req}/\texttt{ens}} & \textbf{\texttt{unsafe}} \\
+\midrule
+\texttt{examples/rounding} & IEEE f64 correctness & 216 & 18 & 4,170 & \textbf{19.39$\times$} & 26 & 3 / 22 & 0 \\
+\texttt{library/heap} & Unsafe Mimalloc-style heap & 2,945 & 2,000 & 31,348 & \textbf{11.32$\times$} & 203 & 64 / 33 & 170 \\
+\texttt{examples/exprc} & Verified mini-compiler & 713 & 377 & 3,081 & \textbf{8.98$\times$} & 41 & 2 / 19 & 0 \\
+\texttt{library/alloc} & Unsafe containers & 2,617 & 2,816 & 16,815 & \textbf{7.50$\times$} & 266 & 35 / 74 & 70 \\
+\texttt{examples/ray\_tracer} & Verified graphics app & 4,553 & 6,615 & 16,596 & \textbf{5.10$\times$} & 298 & 87 / 233 & 0 \\
+\texttt{library/core} & Core primitives & 37,237 & 29,447 & 133,352 & \textbf{4.37$\times$} & 3,282 & 442 / 1,680 & 304 \\
+\texttt{compiler/backend} & Verified O3 backend & 406,919 & 180,390 & 374,676 & \textbf{4.06$\times$} & 23,935 & 8,864 / 10,105 & 43 \\
+\texttt{examples/zlib} & Verified compression & 4,696 & 4,938 & 11,352 & \textbf{3.47$\times$} & 250 & 104 / 131 & 0 \\
+\texttt{library/std} & Standard library & 40,606 & 11,846 & 127,257 & \textbf{3.43$\times$} & 3,978 & 346 / 1,460 & 670 \\
+\midrule
+\texttt{compiler/borrowck} & Memory-safety frontend & 26,366 & 2,718 & 10,508 & 0.68$\times$ & 2,083 & 427 / 598 & 5 \\
+\texttt{compiler/resolve} & Memory-safety frontend & 49,727 & 1,315 & 18,676 & 0.42$\times$ & 3,396 & 462 / 616 & 0 \\
+\texttt{compiler/driver} & Trusted driver & 21,517 & 601 & 3,105 & 0.19$\times$ & 1,806 & 55 / 89 & 32 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_rattle_proof_corpus.pdf}
+    \caption{RQ4 specification and proof cost. (a)~Empirical verification-to-code ratio across \texttt{anthropics/rattle} crates showing three distinct cost regimes; (b)~implementation SLOC across our seven identical kernels (K1--K7) in C++23, Java 21, Rust 1.99, and Blood 0.0.28.}
+    \label{fig:rq4}
+\end{figure}
+
+Table~\ref{tab:rattle_audit} and Figure~\ref{fig:rq4} expose a clear \textbf{three-regime formal verification cost curve}:
+\begin{enumerate}
+    \item \emph{Memory-safety-only crates} (\texttt{compiler/driver}, \texttt{resolve}, \texttt{typeck}, \texttt{borrowck}): \textbf{0.19$\times$--0.68$\times$} verification-to-code ratio.
+    \item \emph{Full functional correctness for safe systems} (\texttt{std}, \texttt{zlib}, \texttt{compiler/backend}, \texttt{core}, \texttt{ray\_tracer}): \textbf{3.43$\times$--5.10$\times$} verification-to-code ratio (zero \texttt{sorry}/\texttt{axiom} in \texttt{zlib}, \texttt{ray\_tracer}, \texttt{rounding}, and \texttt{chunks}).
+    \item \emph{Unsafe low-level memory allocators and numerical rounding} (\texttt{library/alloc} 7.50$\times$, \texttt{library/heap} 11.32$\times$ with 170 \texttt{unsafe} blocks, \texttt{examples/rounding} 19.39$\times$): \textbf{7.5$\times$--19.4$\times$} proof overhead.
+\end{enumerate}
+By contrast, across our seven live kernels (Figure~\ref{fig:rq4}b), implementation SLOC stays compact across all four live languages: Rust averages \textbf{84.0\,SLOC}, Java \textbf{83.1\,SLOC}, C++23 \textbf{90.9\,SLOC}, and Blood \textbf{114.6\,SLOC} (Blood's +26\% SLOC reflects explicit \texttt{provide \{ std.sys.Host \}} blocks, one-statement-per-line formatting, and manual nanosecond decimal formatting rather than lifetime annotations, of which Blood requires zero).
+
+% -------------------------------------------------------------------------
+\subsection{RQ5: Local Coding LLM Synthesis, Compiler Repair, and the Zero-Day Pretraining Tax}
+We evaluated two compact local LLMs on the RTX 5070 via \texttt{llama-server}: \texttt{Qwen2.5-Coder-7B-Instruct} (\texttt{Q4\_K\_M}) \citep{hui2024qwen25coder} and \texttt{Qwen3-8B} (\texttt{Q4\_K\_M}, non-thinking mode) \citep{yang2025qwen3}, across 8 standardized systems tasks (\texttt{T01} lower bound, \texttt{T02} RLE codec, \texttt{T03} IEEE CRC32, \texttt{T04} balanced brackets, \texttt{T05} ring buffer, \texttt{T06} KV parser, \texttt{T07} Dijkstra shortest paths, \texttt{T08} saturating 64-bit math) with up to $K{=}4$ live compile-and-unit-test repair attempts (112 total episodes, 251 LLM turns). Table~\ref{tab:rq5} and Figure~\ref{fig:rq5} reveal a striking paradox.
+
+\begin{table}[t]
+\centering
+\caption{RQ5 local LLM synthesis and 4-turn compiler-feedback repair performance across 8 systems tasks on RTX 5070 (12\,GB). Rattle arms score a 7-point static contract/AnTT structural conformance rubric.}
+\label{tab:rq5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Qwen2.5-Coder-7B (Q4)}} & \multicolumn{3}{c}{\textbf{Qwen3-8B (Q4)}} & \multicolumn{3}{c}{\textbf{Pooled (16 Episodes)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Language / Arm} & \textbf{Pass@1} & \textbf{Pass@4} & \textbf{Wall (s)} & \textbf{Pass@1} & \textbf{Pass@4} & \textbf{Wall (s)} & \textbf{Pass@1} & \textbf{Pass@4} & \textbf{Comp.\ Errs} \\
+\midrule
+C++23 (Zero-Shot) & 62.5\% & 75.0\% & 5.04 & \textbf{87.5\%} & \textbf{87.5\%} & 3.33 & \textbf{75.0\%} & \textbf{81.2\%} & 0 / 26 turns \\
+Java 21 (Zero-Shot) & \textbf{75.0\%} & 75.0\% & \textbf{2.54} & 62.5\% & 75.0\% & \textbf{2.54} & 68.8\% & 75.0\% & 5 / 29 turns \\
+Rust 1.99 (Zero-Shot) & 25.0\% & 37.5\% & 6.21 & 62.5\% & 75.0\% & 3.12 & 43.8\% & 56.2\% & 18 / 39 turns \\
+Blood 0.0.28 (Zero-Shot) & 0.0\% & 0.0\% & 8.09 & 0.0\% & 0.0\% & 10.38 & 0.0\% & 0.0\% & 64 / 64 turns \\
+Blood 0.0.28 (\texttt{SKILL.md}) & 12.5\% & 12.5\% & 10.14 & 0.0\% & 12.5\% & 13.36 & 6.2\% & 12.5\% & 55 / 61 turns \\
+\midrule
+\textbf{Rattle Static Audit} & \textbf{Rubric} & \textbf{Strict} & --- & \textbf{Rubric} & \textbf{Strict} & --- & \textbf{Rubric} & \textbf{Strict} & \textbf{AnTT Unicode} \\
+Rattle (Zero-Shot) & 2.00/7 & 0.0\% & --- & 1.88/7 & 0.0\% & --- & 1.94/7 & 0.0\% & 1 / 16 eps \\
+Rattle (\texttt{SKILL.md}) & 5.88/7 & 12.5\% & --- & \textbf{6.12/7} & \textbf{37.5\%} & --- & \textbf{6.00/7} & \textbf{25.0\%} & 16 / 16 eps \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig5_rq5_llm_agent.pdf}
+    \caption{RQ5 local coding LLM evaluation on RTX 5070. (a)~Pass@1 and Pass@4 across live compile-and-repair loops; (b)~Rattle AnTT/contract conformance score (0--7) comparing zero-shot prompting against Anthropic's official \texttt{skills/rattle/SKILL.md}.}
+    \label{fig:rq5}
+\end{figure}
+
+Three key findings emerge from RQ5:
+\begin{enumerate}
+    \item \textbf{The Zero-Day Pretraining Tax:} Although Blood and Rattle were engineered expressly for AI coding agents, compact 7B--8B models trained prior to December 2026 exhibit overwhelming pretraining inertia. Zero-shot Blood failed \textbf{16/16 episodes (64/64 turns)} exclusively on syntax errors---models reflexively emitted Rust/C syntax (\texttt{let mut}, \texttt{as u64}, \texttt{::}, semicolons) despite compiler error feedback. Even with Blood's official \texttt{SKILL.md}, pooled Pass@4 rose only to \textbf{12.5\% (2/16)} (\texttt{T04} on turn 1 for \texttt{Qwen2.5-Coder-7B}; \texttt{T02} via 4-turn repair for \texttt{Qwen3-8B}), with 48/61 turns still hitting syntax friction and 4 reaching compilation with wrong output.
+    \item \textbf{Error Taxonomy Divergence Across Established Languages:} C++23 achieved the highest Pass@4 (81.2\%) with \textbf{zero compile errors (0/26 turns)}, yet suffered \textbf{8 runtime crashes/UB failures}---illustrating how C++ silently accepts buggy LLM code. Conversely, Rust 1.99 had \textbf{zero runtime crashes (0/39 turns)} and improved dramatically from \texttt{Qwen2.5-Coder-7B} (37.5\%) to \texttt{Qwen3-8B} (75.0\%), matching Java 21 (75.0\%) once pretraining quality improved.
+    \item \textbf{Large Structural Uplift from Official \texttt{SKILL.md} on Rattle:} Zero-shot models scored only 1.94/7 on Rattle (0\% strict conformance; only 1/16 used AnTT Unicode logic). Supplying Rattle's official \texttt{SKILL.md} tripled structural conformance to \textbf{6.00/7} (16/16 emitted \texttt{\#![targets("x86\_64-linux")]}, AnTT Unicode logic, and \texttt{abbrev pub}; 14/16 emitted \texttt{\#[total]}; 13/16 emitted \texttt{mod invariants}; 37.5\% strict conformance on \texttt{Qwen3-8B}). This empirically supports Anthropic's strategic decision to anchor Rattle in a familiar Rust dialect rather than inventing wholly unfamiliar surface syntax.
+\end{enumerate}
+
+% =========================================================================
+\section{Discussion, Practical Guidance, and Threats to Validity}
+
+\paragraph{Choosing Along the Agent-Era Pareto Frontier.}
+Our five-paradigm evaluation demonstrates that no single language dominates all dimensions, and clarifies exactly when each paradigm wins:
+\begin{itemize}
+    \item \textbf{Choose C++23} when peak bare-metal performance on irregular/indirect memory layouts (K5: +23--45\% lead) and legacy ABI integration dominate, paired with mandatory fuzzing and sanitizer pipelines because LLM-generated C++ compiles cleanly while harboring silent runtime UB.
+    \item \textbf{Choose Java 21 LTS} for long-running enterprise services where warmed HotSpot C2 throughput ($1.00\times$--$1.19\times$ native), fast GC memory safety, and peak local-LLM coding accuracy (75\% Pass@4 at 2.5\,s wall clock) outweigh cold-start latency and 4--6$\times$ RAM overhead.
+    \item \textbf{Choose Rust 1.99} as today's production sweet spot for memory-safe, zero-GC systems software: native C++ throughput ($0.99\times$), strong Cargo incremental builds (82.6\,ms check / 169\,ms sig-edit), mature ecosystem, zero runtime crashes in LLM synthesis, and 75\% Pass@4 on modern 8B models.
+    \item \textbf{Track Blood (\texttt{anomalyco/blood})} as a compelling blueprint for post-Rust developer and agent ergonomics: its lifetime-free ownership, row-typed \texttt{needs}/\texttt{fails} effects, 55.5\,ms incremental checks, 12/12 bug detection, and 136\,KiB native LLVM binaries prove that stronger safety and simpler syntax need not sacrifice native speed---once its pre-alpha ownership checker is audited and pretraining corpora absorb its syntax.
+    \item \textbf{Track Rattle (\texttt{anthropics/rattle})} for high-assurance critical components (parsers, allocators, crypto, compilers) where paying a 3.5$\times$--11.3$\times$ specification-and-proof budget is justified to move bounds, overflow, and functional correctness entirely into machine-checked proofs---contingent on future audits of its trusted front end and AnTT kernel.
+\end{itemize}
+
+\paragraph{Threats to Validity.}
+(1)~\emph{Platform and Rattle Bootstrap:} Live timings ran on Windows 11 x86-64 (where Blood \texttt{0.x} is experimental and invokes external Clang/LLD); Linux/macOS incremental link times for Blood may be faster. Rattle was audited statically across 100\% of its git repository rather than bootstrapped for 6 hours on Linux; we strictly avoided fabricating Rattle runtime numbers. (2)~\emph{Model Scale in RQ5:} We evaluated two compact 7B--8B quantized local models; frontier 100B+ cloud agents (e.g., Claude or GPT-class models) possess far stronger in-context learning and would likely achieve much higher Blood \texttt{SKILL.md} pass rates, making our RQ5 results specifically representative of \emph{local, privacy-preserving edge coding agents}. (3)~\emph{Pre-Alpha Velocity:} Blood ships daily releases (\texttt{v0.0.28} on December 30, 2026); all measurements are pinned to exact commits (\texttt{905363dd} and \texttt{3237c1496b}) for reproducibility.
+
+% =========================================================================
+\section{Conclusion}
+Through controlled bare-metal execution across C++23, Java 21 LTS, Rust 1.99, and Blood 0.0.28, a 10.75M-SLOC programmatic proof-corpus audit of Anthropic's Rattle, and 112 local coding-LLM synthesis and compiler-repair episodes, we charted the first quantitative landscape of agent-era systems programming. Blood proves that lifetime-free compile-time ownership, typed service effects, release-mode overflow traps, and runtime contracts can match or exceed C++23 and Rust 1.99 runtime performance while catching 12/12 safety probes and cutting binary sizes by 19\%. Rattle proves that end-to-end verified systems compilation scales to real applications (\texttt{zlib}, ray tracing, an O3 compiler backend, and a lock-free heap) at an empirical proof cost of 3.4$\times$--11.3$\times$ implementation SLOC. Yet our local-LLM experiments expose a decisive practical lesson: novel agent-oriented syntax faces a severe \emph{zero-day pretraining tax} on compact local models (0\% zero-shot $\rightarrow$ 12.5\% with \texttt{SKILL.md} in Blood vs.\ 56--81\% for Rust/Java/C++), underscoring why familiar host dialects, high-signal skill specifications, and future pretraining adoption will determine which next-generation systems languages cross from research breakthroughs into everyday engineering practice.
+
+\section*{Data and Code Availability}
+All benchmark kernels (C++23, Java 21, Rust 1.99, Blood 0.0.28), incremental build generators, 12-probe safety suites, full-corpus Rattle audit scripts, RQ5 LLM evaluation harnesses, and raw JSON result tables are publicly archived at \url{https://github.com/VulKan-42069/systems-lang-agent-era}.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

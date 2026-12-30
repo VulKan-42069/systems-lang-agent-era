@@ -1,0 +1,128 @@
+namespace k5_graph_bfs
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+priv fn run_kernel(
+    row_ptr: [u32],
+    col_idx: [u32],
+    mut dist: Vec<i32>,
+    mut queue: Vec<u32>,
+    v_cnt: u64,
+    runs: u64,
+) -> u64 {
+    let acc: u64 = 0
+    for r in 0..runs {
+        for u in 0..v_cnt {
+            dist[u] = -1
+        }
+        let root: u64 = (r * 104729 + 17) % v_cnt
+        let head: u64 = 0
+        let tail: u64 = 0
+        dist[root] = 0
+        queue[tail] = root.to_u32()
+        tail += 1
+        while head < tail {
+            let u: u64 = queue[head].to_u64()
+            head += 1
+            let nd: i32 = dist[u] + 1
+            let e0: u64 = row_ptr[u].to_u64()
+            let e1: u64 = row_ptr[u + 1].to_u64()
+            for e in e0..e1 {
+                let v: u64 = col_idx[e].to_u64()
+                if dist[v] < 0 {
+                    dist[v] = nd
+                    queue[tail] = v.to_u32()
+                    tail += 1
+                }
+            }
+        }
+        let run_sum: u64 = 0
+        for u in 0..v_cnt {
+            if dist[u] >= 0 {
+                run_sum += (dist[u].to_u64() + 1) * (u + 1)
+            }
+        }
+        acc = acc.wrapping_mul(31).wrapping_add(run_sum) & 0x7FFFFFFFFFFFFFFF
+    }
+    acc
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        let v_cnt: u64 = 150_000
+        let deg: u64 = 8
+        let row_ptr: Vec<u32> = Vec.with_capacity<u32>(v_cnt + 1)
+        let col_idx: Vec<u32> = Vec.with_capacity<u32>(v_cnt * deg)
+        let s: u64 = 246813579
+        for u in 0..v_cnt {
+            row_ptr.push((u * deg).to_u32())
+            for _ in 0..deg {
+                let v: u32 = ((next_lcg(mut s) >> 32) % v_cnt).to_u32()
+                col_idx.push(v)
+            }
+        }
+        row_ptr.push((v_cnt * deg).to_u32())
+
+        let dist: Vec<i32> = Vec.filled<i32>(v_cnt, -1)
+        let queue: Vec<u32> = Vec.filled<u32>(v_cnt, 0)
+
+        for _ in 0..warmup {
+            let _ = run_kernel(row_ptr.view_of(), col_idx.view_of(), mut dist, mut queue, v_cnt, 12).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(row_ptr.view_of(), col_idx.view_of(), mut dist, mut queue, v_cnt, 12).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k5_graph_bfs\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

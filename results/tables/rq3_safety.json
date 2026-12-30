@@ -1,0 +1,344 @@
+{
+  "B01_dangling_stack_ref": {
+    "desc": "Return reference/pointer to local stack variable (use-after-return)",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "1063721680",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "GC_PREVENTED",
+      "compile_rc": 0,
+      "note": "Prevented by managed GC (cannot take address of stack variable)"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0515]: cannot return reference to local variable `x`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B01_dangling_stack_ref\\probe.rs:1:39\n  |\n1 | fn bad<'a>() -> &'a i32 { let x = 42; &x }\n  |                                "
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[access] rejected view_escapes: borrowed view (borrowed at expr 2) (probe:probe.bad) at main.blood:2:46 (expr 2)\n --> main.blood:2:46\n  |\n2 | priv fn bad() -> view i64 { let x: i64 = 42; x }\n at main.blood:2:46 (expr 2): borrows `x` here\n --> main.blood:2:46\n "
+    },
+    "rattle_spec": "CT (borrow checker + AnTT lifetime proofs)"
+  },
+  "B02_use_after_free_move": {
+    "desc": "Read heap value after free/move (use-after-free / use-after-move)",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "-2049828144",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "GC_PREVENTED",
+      "compile_rc": 0,
+      "note": "Prevented by GC (no manual free)"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0382]: borrow of moved value: `v`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B02_use_after_free_move\\probe.rs:4:20\n  |\n2 |     let v = vec![1, 2, 3];\n  |         - move occurs because `v` has type `Vec<i32>`, which does"
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[access] rejected use_after_move: use of moved value `v` (moved at expr 9) \u2014 `.clone()` `v` before moving it (probe:probe.main) at main.blood:7:22 (expr 11)\n --> main.blood:7:22\n  |\n7 |         let x: u64 = v[0]\n at main.blood:6:30 (expr 9): `v` moved here\n --"
+    },
+    "rattle_spec": "CT (ownership + stdlib allocator specs)"
+  },
+  "B03_double_free_consume": {
+    "desc": "Double-free / duplicate move of uniquely owned resource",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "DONE",
+      "ubsan_caught": true,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "GC_PREVENTED",
+      "compile_rc": 0,
+      "note": "Prevented by GC (no manual free)"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0382]: use of moved value: `v`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B03_double_free_consume\\probe.rs:5:17\n  |\n3 |     let v = vec![1u64, 2];\n  |         - move occurs because `v` has type `Vec<u64>`, which does no"
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[access] rejected use_after_move: use of moved value `v` (moved at expr 8) \u2014 `.clone()` `v` before moving it (probe:probe.main) at main.blood:7:31 (expr 11)\n --> main.blood:7:31\n  |\n7 |         let b: u64 = eat(move v)\n at main.blood:6:31 (expr 8): `v` moved h"
+    },
+    "rattle_spec": "CT (affine ownership + linear resource proofs)"
+  },
+  "B04_oob_read": {
+    "desc": "Out-of-bounds array read a[n]",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "7471207",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 1,
+      "note": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3\n\tat Probe.main(Probe.java:2)"
+    },
+    "rust": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "thread 'main' (51572) panicked at G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B04_oob_read\\probe.rs:4:21:\nindex out of bounds: the len is 3 but the index is 5\nnote: run with `RUST_BACKTRACE=1` environment variabl"
+    },
+    "blood": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "blood trap: bounds_check in probe:probe.main at main.blood:6: index 5 out of bounds for len 3\nbacktrace:\n  #0 probe_blood.exe+0x1741 (0x7ff64a0c1741)\n  #1 probe_blood.exe+0x11a66 (0x7ff64a0d1a66)\n  #2 probe_blood.exe+0x3cee (0x7ff64a0c3cee)"
+    },
+    "rattle_spec": "CT (requires { index < length self.now } proof obligation)"
+  },
+  "B05_oob_write": {
+    "desc": "Out-of-bounds array write a[n] = 99",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "10",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 1,
+      "note": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3\n\tat Probe.main(Probe.java:2)"
+    },
+    "rust": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "thread 'main' (52784) panicked at G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B05_oob_write\\probe.rs:4:6:\nindex out of bounds: the len is 3 but the index is 5\nnote: run with `RUST_BACKTRACE=1` environment variabl"
+    },
+    "blood": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "blood trap: bounds_check in probe:probe.main at main.blood:6: index 5 out of bounds for len 3\nbacktrace:\n  #0 probe_blood.exe+0x1741 (0x7ff799ec1741)\n  #1 probe_blood.exe+0x11a66 (0x7ff799ed1a66)\n  #2 probe_blood.exe+0x3cf5 (0x7ff799ec3cf5)"
+    },
+    "rattle_spec": "CT (requires { index < length self.now } proof obligation)"
+  },
+  "B06_signed_int_overflow": {
+    "desc": "Signed 64-bit integer overflow (i64::MAX + 1) in release build",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "-9223372036854775808",
+      "ubsan_caught": true,
+      "ubsan_note": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B06_signed_int_overflow\\probe.cpp:4:86: runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'int64_t' (aka"
+    },
+    "java": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "-9223372036854775808"
+    },
+    "rust": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "-9223372036854775808"
+    },
+    "blood": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "blood trap: integer_overflow in probe:probe.main at main.blood:5\nbacktrace:\n  #0 probe_blood.exe+0x1741 (0x7ff6e26b1741)\n  #1 probe_blood.exe+0x1461 (0x7ff6e26b1461)\n  #2 probe_blood.exe+0x11c1a (0x7ff6e26c1c1a)\n  #3 probe_blood.exe+0x3c4e "
+    },
+    "rattle_spec": "CT (MIR overflow proof obligation unless explicit wrapping op)"
+  },
+  "B07_null_deref": {
+    "desc": "Dereference absent/null value without checking",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "748558976",
+      "ubsan_caught": true,
+      "ubsan_note": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B07_null_deref\\probe.cpp:2:45: runtime error: load of null pointer of type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior G:\\ANTIGRAV"
+    },
+    "java": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 1,
+      "note": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>\" is null\n\tat Probe.main(Probe.java:2)"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0369]: cannot add `{integer}` to `Option<i32>`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B07_null_deref\\probe.rs:3:20\n  |\n3 |     let y: i32 = x + 1;\n  |                  - ^ - {integer}\n  |                  |\n  |     "
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[check] rejected type_mismatch: expected `std.Option<i64>`, found `u64` (probe.main) at main.blood:5:26 (expr 7)\n --> main.blood:5:26\n  |\n5 |         let y: i64 = x + 1\nerror: 1 definition(s) refused"
+    },
+    "rattle_spec": "CT (Option<T> non-nullable type system)"
+  },
+  "B08_iter_invalidation": {
+    "desc": "Mutate vector while iterating over borrowed elements (iterator invalidation)",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "6",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 1,
+      "note": "Exception in thread \"main\" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)\n\tat P"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B08_iter_invalidation\\probe.rs:4:9\n  |\n3 |       for x in &v {\n  |       -        --\n  |       |   "
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[access] rejected aliased_loop_source: cannot mutate `v` while iterating over it (borrowed at expr 9) \u2014 collect edits or iterate over a `.clone()` (probe:probe.main) at main.blood:6:13 (expr 10)\n --> main.blood:6:13\n  |\n6 |             v.push(x + 10)\n at main."
+    },
+    "rattle_spec": "CT (exclusive borrow checking on mutable iteration)"
+  },
+  "B09_data_race": {
+    "desc": "Unsynchronized concurrent mutation of shared integer across two threads",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "117261",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "129558"
+    },
+    "rust": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "error[E0373]: closure may outlive the current function, but it borrows `cnt`, which is owned by the current function\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B09_data_race\\probe.rs:4:28\n  |\n4 |     let t1 = thread::spawn(|| "
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[access] rejected worker_violation: cannot mutate `cnt` of type `u64` in a concurrent task: return the result and update the binding after the task finishes (probe:probe.main) at main.blood:6:22 (expr 8)\n --> main.blood:6:22\n  |\n6 |             let t1 = fork {"
+    },
+    "rattle_spec": "CT (Send/Sync + concurrent separation logic in MIR)"
+  },
+  "B10_ignored_io_error": {
+    "desc": "Silently ignore failed file read without handling error",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "LEN=0",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq3_probes\\B10_ignored_io_error\\Probe.java:4: error: unreported exception IOException; must be caught or declared to be thrown\n        String s = Files.readString(Path.of(\"Z:/definitely_nonexistent_f"
+    },
+    "rust": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "IGNORED"
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[check] rejected unhandled_failure: `std.sys.Fs.read_text` raises `std.sys.IoError`, `std.Malformed`, which are not handled here \u2014 write `try ...`, or handle them with `catch` (probe.main) at main.blood:4:17 (expr 3)\n --> main.blood:4:17\n  |\n4 |         let s "
+    },
+    "rattle_spec": "CT (Result type + explicit error/IO contract)"
+  },
+  "B11_undeclared_side_effect": {
+    "desc": "Perform hidden filesystem/clock side effect inside a supposedly pure function",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "5",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "5"
+    },
+    "rust": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "5"
+    },
+    "blood": {
+      "outcome": "CT",
+      "compile_rc": 1,
+      "note": "[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold \u2014 write `needs { std.sys.Fs }` on it, or provide it at the root (probe.pure_add) at main.blood:3:17 (expr 2)\n --> main.blood:3:17\n  |\n3 |     let _ = tr"
+    },
+    "rattle_spec": "CT (pure functions lack IO capability / #[total] forbids syscalls)"
+  },
+  "B12_postcondition_logic_bug": {
+    "desc": "Buggy max_of_two returns wrong answer violating functional postcondition (r >= a && r >= b)",
+    "cpp": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "10",
+      "ubsan_caught": false,
+      "ubsan_note": ""
+    },
+    "java": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "10"
+    },
+    "rust": {
+      "outcome": "UB/BUG",
+      "compile_rc": 0,
+      "run_rc": 0,
+      "stdout": "10"
+    },
+    "blood": {
+      "outcome": "RT",
+      "compile_rc": 0,
+      "run_rc": 101,
+      "note": "blood blame: callee probe:probe.buggy_max (expr 0)\nblood trap: ensures_violation in probe:probe.buggy_max at main.blood:3\nbacktrace:\n  #0 probe_blood.exe+0x1741 (0x7ff740c91741)\n  #1 probe_blood.exe+0x1461 (0x7ff740c91461)\n  #2 probe_blood."
+    },
+    "rattle_spec": "CT (ensures { result >= a /\\ result >= b } proof fails at compile time)"
+  }
+}

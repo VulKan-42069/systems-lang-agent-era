@@ -1,0 +1,138 @@
+namespace k6_rle_lz
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+priv fn run_kernel(src: [u8], mut comp: Vec<u8>, mut dec: Vec<u8>) -> u64 {
+    comp.clear()
+    dec.clear()
+    let n: u64 = src.len()
+    let i: u64 = 0
+    while i < n {
+        let run: u64 = 1
+        while i + run < n && src[i + run] == src[i] && run < 130 {
+            run += 1
+        }
+        if run >= 3 {
+            comp.push((128 + (run - 3)).to_u8())
+            comp.push(src[i])
+            i += run
+        } else {
+            let lit_start: u64 = i
+            let lit_len: u64 = 0
+            while i < n && lit_len < 128 {
+                if i + 2 < n && src[i] == src[i + 1] && src[i] == src[i + 2] { break }
+                i += 1
+                lit_len += 1
+            }
+            comp.push((lit_len - 1).to_u8())
+            for k in 0..lit_len {
+                comp.push(src[lit_start + k])
+            }
+        }
+    }
+    let p: u64 = 0
+    let cn: u64 = comp.len()
+    while p < cn {
+        let hdr: u8 = comp[p]
+        p += 1
+        if hdr >= 128 {
+            let run: u64 = (hdr - 128).to_u64() + 3
+            let val: u8 = comp[p]
+            p += 1
+            for _ in 0..run { dec.push(val) }
+        } else {
+            let lit: u64 = hdr.to_u64() + 1
+            for _ in 0..lit {
+                dec.push(comp[p])
+                p += 1
+            }
+        }
+    }
+    if dec.len() != n { return 0 }
+    let fnv: u64 = 14695981039346656037
+    for k in 0..n {
+        fnv = (fnv ^ dec[k].to_u64()).wrapping_mul(1099511628211)
+    }
+    (fnv ^ cn) & 0x7FFFFFFFFFFFFFFF
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        let n: u64 = 8 * 1024 * 1024
+        let src: Vec<u8> = Vec.with_capacity<u8>(n)
+        let s: u64 = 777777777
+        while src.len() < n {
+            let r: u64 = next_lcg(mut s) >> 32
+            let mode: u64 = r & 3
+            let len: u64 = ((r >> 2) % 48) + 1
+            if src.len() + len > n { len = n - src.len() }
+            if mode < 2 {
+                let v: u8 = ((r >> 10) & 0xFF).to_u8()
+                for _ in 0..len { src.push(v) }
+            } else {
+                for _ in 0..len { src.push(((next_lcg(mut s) >> 32) & 0xFF).to_u8()) }
+            }
+        }
+        let comp: Vec<u8> = Vec.with_capacity<u8>(n)
+        let dec: Vec<u8> = Vec.with_capacity<u8>(n)
+
+        for _ in 0..warmup {
+            let _ = run_kernel(src.view_of(), mut comp, mut dec).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(src.view_of(), mut comp, mut dec).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k6_rle_lz\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

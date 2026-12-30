@@ -1,0 +1,15 @@
+.cache/
+.tools/
+repos/
+__pycache__/
+*.py[cod]
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/main.pdf
+paper/arxiv_submission.tar.gz
+paper/figures/*.png
+.DS_Store
+Thumbs.db

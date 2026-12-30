@@ -1,0 +1,138 @@
+namespace k2_quicksort_wrap
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+@overflow(wrap)
+priv fn insertion_sort(mut a: Vec<u64>, lo: u64, hi: u64) {
+    let i: u64 = lo + 1
+    while i <= hi {
+        let key: u64 = a[i]
+        let j: u64 = i
+        while j > lo && a[j - 1] > key {
+            a[j] = a[j - 1]
+            j -= 1
+        }
+        a[j] = key
+        i += 1
+    }
+}
+
+@overflow(wrap)
+priv fn quicksort(mut a: Vec<u64>) {
+    if a.len() <= 1 { return }
+    let stk: Vec<u64> = Vec.with_capacity<u64>(128)
+    stk.push(0)
+    stk.push(a.len() - 1)
+    while !stk.is_empty() {
+        let hi: u64 = (try stk.pop()).ok() ?? 0
+        let lo: u64 = (try stk.pop()).ok() ?? 0
+        if hi - lo <= 16 {
+            insertion_sort(mut a, lo, hi)
+            continue
+        }
+        let mid: u64 = lo + ((hi - lo) >> 1)
+        if a[mid] < a[lo] { let t = a[lo]; a[lo] = a[mid]; a[mid] = t }
+        if a[hi] < a[lo] { let t = a[lo]; a[lo] = a[hi]; a[hi] = t }
+        if a[hi] < a[mid] { let t = a[mid]; a[mid] = a[hi]; a[hi] = t }
+        let pivot: u64 = a[mid]
+        let i: u64 = lo
+        let j: u64 = hi
+        while true {
+            while a[i] < pivot { i += 1 }
+            while a[j] > pivot { j -= 1 }
+            if i >= j { break }
+            let t = a[i]
+            a[i] = a[j]
+            a[j] = t
+            i += 1
+            j -= 1
+        }
+        if j > lo { stk.push(lo); stk.push(j) }
+        if j + 1 < hi { stk.push(j + 1); stk.push(hi) }
+    }
+}
+
+@overflow(wrap)
+priv fn run_kernel(base: [u64], mut work: Vec<u64>) -> u64 {
+    for i in 0..base.len() {
+        work[i] = base[i]
+    }
+    quicksort(mut work)
+    let acc: u64 = 0
+    for i in 0..work.len() {
+        if i > 0 && work[i - 1] > work[i] { return 0 }
+        acc = acc.wrapping_mul(1315423911).wrapping_add(work[i]) & 0x7FFFFFFFFFFFFFFF
+    }
+    acc
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        let n: u64 = 500_000
+        let base: Vec<u64> = Vec.with_capacity<u64>(n)
+        let s: u64 = 987654321
+        for _ in 0..n {
+            base.push(next_lcg(mut s) & 0x3FFFFFFFFFFFFFFF)
+        }
+        let work: Vec<u64> = Vec.filled<u64>(n, 0)
+
+        for _ in 0..warmup {
+            let _ = run_kernel(base.view_of(), mut work).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(base.view_of(), mut work).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k2_quicksort\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

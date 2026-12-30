@@ -1,0 +1,3132 @@
+{
+  "models": {
+    "qwen25_coder_7b": {
+      "live_arms": {
+        "cpp_zero": {
+          "lang": "cpp",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 5,
+          "pass_at_1_pct": 62.5,
+          "pass_at_4": 6,
+          "pass_at_4_pct": 75.0,
+          "mean_turns_when_passed": 1.17,
+          "median_wall_s": 5.04,
+          "median_comp_ms": 902.8,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 36.338,
+                  "comp_ms": 997.8,
+                  "tokens": 211,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 37.34
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.883,
+                  "comp_ms": 820.2,
+                  "tokens": 210,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.7
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": true,
+              "pass_turn": 2,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 2.076,
+                  "comp_ms": 902.8,
+                  "tokens": 238,
+                  "diag_snippet": "Expected:\n0\n3904355907\n3421780262\n3205612991\n273618351\nGot:\n0\n853866143\n1961752511\n2471017439\n2276399935"
+                },
+                {
+                  "turn": 2,
+                  "status": "pass",
+                  "llm_s": 1.996,
+                  "comp_ms": 884.0,
+                  "tokens": 224,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 5.86
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.854,
+                  "comp_ms": 995.4,
+                  "tokens": 211,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.85
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 2.699,
+                  "comp_ms": 812.3,
+                  "tokens": 307,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 2.697,
+                  "comp_ms": 824.4,
+                  "tokens": 307,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 2.695,
+                  "comp_ms": 814.5,
+                  "tokens": 307,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 2.735,
+                  "comp_ms": 817.0,
+                  "tokens": 307,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                }
+              ],
+              "wall_s": 14.1
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "runtime_error",
+                  "llm_s": 2.2,
+                  "comp_ms": 13145.6,
+                  "tokens": 244,
+                  "diag_snippet": "exit=-99\nTIMEOUT"
+                },
+                {
+                  "turn": 2,
+                  "status": "runtime_error",
+                  "llm_s": 2.19,
+                  "comp_ms": 13026.0,
+                  "tokens": 244,
+                  "diag_snippet": "exit=-99\nTIMEOUT"
+                },
+                {
+                  "turn": 3,
+                  "status": "runtime_error",
+                  "llm_s": 2.18,
+                  "comp_ms": 13052.1,
+                  "tokens": 244,
+                  "diag_snippet": "exit=-99\nTIMEOUT"
+                },
+                {
+                  "turn": 4,
+                  "status": "runtime_error",
+                  "llm_s": 2.136,
+                  "comp_ms": 13027.2,
+                  "tokens": 244,
+                  "diag_snippet": "exit=-99\nTIMEOUT"
+                }
+              ],
+              "wall_s": 60.96
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 3.316,
+                  "comp_ms": 912.1,
+                  "tokens": 382,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 4.23
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.463,
+                  "comp_ms": 795.0,
+                  "tokens": 288,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.26
+            }
+          ]
+        },
+        "java_zero": {
+          "lang": "java",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 6,
+          "pass_at_1_pct": 75.0,
+          "pass_at_4": 6,
+          "pass_at_4_pct": 75.0,
+          "mean_turns_when_passed": 1,
+          "median_wall_s": 2.54,
+          "median_comp_ms": 433.4,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.61,
+                  "comp_ms": 415.5,
+                  "tokens": 179,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.03
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.611,
+                  "comp_ms": 428.5,
+                  "tokens": 183,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.04
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.033,
+                  "comp_ms": 437.2,
+                  "tokens": 117,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.47
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.932,
+                  "comp_ms": 464.9,
+                  "tokens": 222,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.4
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 2.61,
+                  "comp_ms": 433.2,
+                  "tokens": 299,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 2.632,
+                  "comp_ms": 418.5,
+                  "tokens": 299,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 2.66,
+                  "comp_ms": 405.2,
+                  "tokens": 299,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 2.556,
+                  "comp_ms": 423.8,
+                  "tokens": 299,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                }
+              ],
+              "wall_s": 12.14
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.63,
+                  "comp_ms": 525.7,
+                  "tokens": 304,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.16
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 4.225,
+                  "comp_ms": 433.7,
+                  "tokens": 491,
+                  "diag_snippet": "Expected:\n0\n3\n2\n8\n10\n13\n-1\nGot:\n0\n3\n2\n8\n10\n13\n2147483647"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 4.313,
+                  "comp_ms": 440.6,
+                  "tokens": 491,
+                  "diag_snippet": "Expected:\n0\n3\n2\n8\n10\n13\n-1\nGot:\n0\n3\n2\n8\n10\n13\n2147483647"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 4.179,
+                  "comp_ms": 448.5,
+                  "tokens": 491,
+                  "diag_snippet": "Expected:\n0\n3\n2\n8\n10\n13\n-1\nGot:\n0\n3\n2\n8\n10\n13\n2147483647"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 4.332,
+                  "comp_ms": 442.7,
+                  "tokens": 491,
+                  "diag_snippet": "Expected:\n0\n3\n2\n8\n10\n13\n-1\nGot:\n0\n3\n2\n8\n10\n13\n2147483647"
+                }
+              ],
+              "wall_s": 18.82
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.275,
+                  "comp_ms": 392.4,
+                  "tokens": 257,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.67
+            }
+          ]
+        },
+        "rust_zero": {
+          "lang": "rust",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 2,
+          "pass_at_1_pct": 25.0,
+          "pass_at_4": 3,
+          "pass_at_4_pct": 37.5,
+          "mean_turns_when_passed": 1.33,
+          "median_wall_s": 6.21,
+          "median_comp_ms": 61.4,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.484,
+                  "comp_ms": 321.3,
+                  "tokens": 167,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.81
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.194,
+                  "comp_ms": 78.0,
+                  "tokens": 138,
+                  "diag_snippet": "error[E0382]: borrow of moved value: `chars`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T02_rle_codec\\sol.rs:4:25\n  |\n3 |     let mut chars = input.chars().peekable();\n  |         --------- move occurs "
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.242,
+                  "comp_ms": 61.1,
+                  "tokens": 138,
+                  "diag_snippet": "error[E0382]: borrow of moved value: `chars`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T02_rle_codec\\sol.rs:4:25\n  |\n3 |     let mut chars = input.chars().peekable();\n  |         --------- move occurs "
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.24,
+                  "comp_ms": 59.2,
+                  "tokens": 138,
+                  "diag_snippet": "error[E0382]: borrow of moved value: `chars`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T02_rle_codec\\sol.rs:4:25\n  |\n3 |     let mut chars = input.chars().peekable();\n  |         --------- move occurs "
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.266,
+                  "comp_ms": 59.9,
+                  "tokens": 138,
+                  "diag_snippet": "error[E0382]: borrow of moved value: `chars`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T02_rle_codec\\sol.rs:4:25\n  |\n3 |     let mut chars = input.chars().peekable();\n  |         --------- move occurs "
+                }
+              ],
+              "wall_s": 5.2
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 14.062,
+                  "comp_ms": 52.7,
+                  "tokens": 1600,
+                  "diag_snippet": "error: unknown start of token: `\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T03_crc32_ieee\\sol.rs:1:1\n  |\n1 | ```rust\n  | ^^^\n  |\n  = note: character appears 2 more times\nhelp: Unicode character '`' (Gr"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 14.599,
+                  "comp_ms": 34.7,
+                  "tokens": 1600,
+                  "diag_snippet": "error: unknown start of token: `\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T03_crc32_ieee\\sol.rs:1:1\n  |\n1 | ```rust\n  | ^^^\n  |\n  = note: character appears 2 more times\nhelp: Unicode character '`' (Gr"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 15.035,
+                  "comp_ms": 33.4,
+                  "tokens": 1600,
+                  "diag_snippet": "error: unknown start of token: `\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T03_crc32_ieee\\sol.rs:1:1\n  |\n1 | ```rust\n  | ^^^\n  |\n  = note: character appears 2 more times\nhelp: Unicode character '`' (Gr"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 15.018,
+                  "comp_ms": 34.9,
+                  "tokens": 1600,
+                  "diag_snippet": "error: unknown start of token: `\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T03_crc32_ieee\\sol.rs:1:1\n  |\n1 | ```rust\n  | ^^^\n  |\n  = note: character appears 2 more times\nhelp: Unicode character '`' (Gr"
+                }
+              ],
+              "wall_s": 58.87
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 2,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 1.679,
+                  "comp_ms": 198.0,
+                  "tokens": 183,
+                  "diag_snippet": "Expected:\n1\n0\n1\n1\n0\nGot:\n0\n0\n1\n0\n0"
+                },
+                {
+                  "turn": 2,
+                  "status": "pass",
+                  "llm_s": 1.642,
+                  "comp_ms": 393.0,
+                  "tokens": 188,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.91
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 2.721,
+                  "comp_ms": 166.6,
+                  "tokens": 313,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 2.713,
+                  "comp_ms": 156.6,
+                  "tokens": 313,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 2.661,
+                  "comp_ms": 154.7,
+                  "tokens": 313,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 2.686,
+                  "comp_ms": 149.1,
+                  "tokens": 313,
+                  "diag_snippet": "Expected:\n10\n20\n30\n40\n60\n70\n-1\nGot:\n10\n20\n30\n40\n60\n70"
+                }
+              ],
+              "wall_s": 11.41
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.531,
+                  "comp_ms": 211.8,
+                  "tokens": 179,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.74
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 3.524,
+                  "comp_ms": 120.9,
+                  "tokens": 418,
+                  "diag_snippet": "error[E0308]: mismatched types\n  --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T07_dijkstra\\sol.rs:29:19\n   |\n29 |         if cost > dist[node] {\n   |            ----   ^^^^^^^^^^ expected `usize`, found `i"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 3.578,
+                  "comp_ms": 61.7,
+                  "tokens": 418,
+                  "diag_snippet": "error[E0308]: mismatched types\n  --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T07_dijkstra\\sol.rs:29:19\n   |\n29 |         if cost > dist[node] {\n   |            ----   ^^^^^^^^^^ expected `usize`, found `i"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 3.628,
+                  "comp_ms": 59.8,
+                  "tokens": 418,
+                  "diag_snippet": "error[E0308]: mismatched types\n  --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T07_dijkstra\\sol.rs:29:19\n   |\n29 |         if cost > dist[node] {\n   |            ----   ^^^^^^^^^^ expected `usize`, found `i"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 3.673,
+                  "comp_ms": 63.8,
+                  "tokens": 418,
+                  "diag_snippet": "error[E0308]: mismatched types\n  --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T07_dijkstra\\sol.rs:29:19\n   |\n29 |         if cost > dist[node] {\n   |            ----   ^^^^^^^^^^ expected `usize`, found `i"
+                }
+              ],
+              "wall_s": 14.71
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.749,
+                  "comp_ms": 53.7,
+                  "tokens": 201,
+                  "diag_snippet": "error[E0593]: closure is expected to take 0 arguments, but it takes 1 argument\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T08_sat_arith\\sol.rs:2:22\n  |\n2 |     a.checked_add(b).unwrap_or_else(|_| {\n  | "
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.731,
+                  "comp_ms": 51.8,
+                  "tokens": 201,
+                  "diag_snippet": "error[E0593]: closure is expected to take 0 arguments, but it takes 1 argument\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T08_sat_arith\\sol.rs:2:22\n  |\n2 |     a.checked_add(b).unwrap_or_else(|_| {\n  | "
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.758,
+                  "comp_ms": 50.0,
+                  "tokens": 201,
+                  "diag_snippet": "error[E0593]: closure is expected to take 0 arguments, but it takes 1 argument\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T08_sat_arith\\sol.rs:2:22\n  |\n2 |     a.checked_add(b).unwrap_or_else(|_| {\n  | "
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.779,
+                  "comp_ms": 50.5,
+                  "tokens": 201,
+                  "diag_snippet": "error[E0593]: closure is expected to take 0 arguments, but it takes 1 argument\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen25_coder_7b\\rust_zero\\T08_sat_arith\\sol.rs:2:22\n  |\n2 |     a.checked_add(b).unwrap_or_else(|_| {\n  | "
+                }
+              ],
+              "wall_s": 7.22
+            }
+          ]
+        },
+        "blood_zero": {
+          "lang": "blood",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 0,
+          "pass_at_1_pct": 0.0,
+          "pass_at_4": 0,
+          "pass_at_4_pct": 0.0,
+          "mean_turns_when_passed": null,
+          "median_wall_s": 8.09,
+          "median_comp_ms": 209.4,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.502,
+                  "comp_ms": 228.3,
+                  "tokens": 167,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `T`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:1:21\n --> main.blood:1:21\n  |\n1 | fn lower_bound(arr: &[i64], key: i64) -> usize {\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.472,
+                  "comp_ms": 211.0,
+                  "tokens": 167,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `T`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:1:21\n --> main.blood:1:21\n  |\n1 | fn lower_bound(arr: &[i64], key: i64) -> usize {\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.475,
+                  "comp_ms": 206.7,
+                  "tokens": 167,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `T`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:1:21\n --> main.blood:1:21\n  |\n1 | fn lower_bound(arr: &[i64], key: i64) -> usize {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.488,
+                  "comp_ms": 208.0,
+                  "tokens": 167,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `T`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:1:21\n --> main.blood:1:21\n  |\n1 | fn lower_bound(arr: &[i64], key: i64) -> usize {\n"
+                }
+              ],
+              "wall_s": 6.8
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.187,
+                  "comp_ms": 223.5,
+                  "tokens": 133,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def run_length_encode(s):\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.169,
+                  "comp_ms": 206.9,
+                  "tokens": 133,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def run_length_encode(s):\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.156,
+                  "comp_ms": 207.0,
+                  "tokens": 133,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def run_length_encode(s):\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.157,
+                  "comp_ms": 208.9,
+                  "tokens": 133,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def run_length_encode(s):\n"
+                }
+              ],
+              "wall_s": 5.52
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.17,
+                  "comp_ms": 216.1,
+                  "tokens": 250,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.156,
+                  "comp_ms": 219.9,
+                  "tokens": 250,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.17,
+                  "comp_ms": 273.5,
+                  "tokens": 250,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.178,
+                  "comp_ms": 258.1,
+                  "tokens": 250,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 9.65
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.033,
+                  "comp_ms": 223.5,
+                  "tokens": 116,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def is_balanced(s):\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.028,
+                  "comp_ms": 209.1,
+                  "tokens": 117,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def is_balanced(s):\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.026,
+                  "comp_ms": 215.1,
+                  "tokens": 117,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def is_balanced(s):\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.031,
+                  "comp_ms": 212.3,
+                  "tokens": 117,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def is_balanced(s):\n"
+                }
+              ],
+              "wall_s": 4.98
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.015,
+                  "comp_ms": 220.1,
+                  "tokens": 235,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.024,
+                  "comp_ms": 222.5,
+                  "tokens": 235,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.056,
+                  "comp_ms": 209.0,
+                  "tokens": 235,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.054,
+                  "comp_ms": 208.3,
+                  "tokens": 235,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 9.01
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.593,
+                  "comp_ms": 232.7,
+                  "tokens": 183,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `import`: write a name's full path where you use it (`std.text.trim(s)`), and list other packages under `deps` in `package.blood` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | import s"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.56,
+                  "comp_ms": 233.2,
+                  "tokens": 180,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def parse_and_sum(input_string):\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.573,
+                  "comp_ms": 202.1,
+                  "tokens": 180,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def parse_and_sum(input_string):\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.569,
+                  "comp_ms": 205.3,
+                  "tokens": 180,
+                  "diag_snippet": "[load] rejected syntax_error: `def` is `fn`: write `fn name(x: u64) -> u64 { .. }` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | def parse_and_sum(input_string):\n"
+                }
+              ],
+              "wall_s": 7.17
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.364,
+                  "comp_ms": 207.1,
+                  "tokens": 273,
+                  "diag_snippet": "[load] rejected syntax_error: a string takes double quotes; single quotes hold one character, `'a'` (main.blood) at main.blood:5:24\n --> main.blood:5:24\n  |\n5 |     distances = [float('inf')] * n\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.353,
+                  "comp_ms": 205.6,
+                  "tokens": 273,
+                  "diag_snippet": "[load] rejected syntax_error: a string takes double quotes; single quotes hold one character, `'a'` (main.blood) at main.blood:5:24\n --> main.blood:5:24\n  |\n5 |     distances = [float('inf')] * n\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.351,
+                  "comp_ms": 209.8,
+                  "tokens": 273,
+                  "diag_snippet": "[load] rejected syntax_error: a string takes double quotes; single quotes hold one character, `'a'` (main.blood) at main.blood:5:24\n --> main.blood:5:24\n  |\n5 |     distances = [float('inf')] * n\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.367,
+                  "comp_ms": 208.4,
+                  "tokens": 273,
+                  "diag_snippet": "[load] rejected syntax_error: a string takes double quotes; single quotes hold one character, `'a'` (main.blood) at main.blood:5:24\n --> main.blood:5:24\n  |\n5 |     distances = [float('inf')] * n\n"
+                }
+              ],
+              "wall_s": 10.27
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.362,
+                  "comp_ms": 207.7,
+                  "tokens": 271,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.333,
+                  "comp_ms": 210.4,
+                  "tokens": 271,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.34,
+                  "comp_ms": 205.7,
+                  "tokens": 271,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.377,
+                  "comp_ms": 207.2,
+                  "tokens": 271,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 10.25
+            }
+          ]
+        },
+        "blood_skill": {
+          "lang": "blood",
+          "skill_guided": true,
+          "n_tasks": 8,
+          "pass_at_1": 1,
+          "pass_at_1_pct": 12.5,
+          "pass_at_4": 1,
+          "pass_at_4_pct": 12.5,
+          "mean_turns_when_passed": 1,
+          "median_wall_s": 10.14,
+          "median_comp_ms": 211.8,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.271,
+                  "comp_ms": 207.6,
+                  "tokens": 247,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: pass `arr`; a call borrows it unless you write `mut` or `move` (main.blood) at main.blood:10:37\n  --> main.blood:10:37\n   |\n10 |             let index = lower_bound(&arr, key)\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.135,
+                  "comp_ms": 202.3,
+                  "tokens": 247,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:20:9\n  --> main.blood:20:9\n   |\n20 |     let mut left: u64 = 0\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.153,
+                  "comp_ms": 209.1,
+                  "tokens": 245,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `as` cast operator; use `.to_u64()` instead (Blood uses `u64`, not `usize`) (main.blood) at main.blood:25:20\n  --> main.blood:25:20\n   |\n25 |         if arr[mid as usize] < key {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.169,
+                  "comp_ms": 89.3,
+                  "tokens": 247,
+                  "diag_snippet": "[check] rejected dot_call: no method `.to_u64` on `u64` (sol.lower_bound) at main.blood:25:16 (expr 24)\n  --> main.blood:25:16\n   |\n25 |         if arr[mid.to_u64()] < key {\n  hint: this value is already `u64`; remove `.to_u64()`\nerror: 1 d"
+                }
+              ],
+              "wall_s": 9.44
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.717,
+                  "comp_ms": 213.0,
+                  "tokens": 198,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `String.new` (main.blood) at main.blood:17:29\n  --> main.blood:17:29\n   |\n17 |     let mut encoded = String::new()\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.712,
+                  "comp_ms": 210.6,
+                  "tokens": 198,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `String.new` (main.blood) at main.blood:17:29\n  --> main.blood:17:29\n   |\n17 |     let mut encoded = String::new()\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.722,
+                  "comp_ms": 214.0,
+                  "tokens": 198,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `String.new` (main.blood) at main.blood:17:29\n  --> main.blood:17:29\n   |\n17 |     let mut encoded = String::new()\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.738,
+                  "comp_ms": 207.2,
+                  "tokens": 198,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `String.new` (main.blood) at main.blood:17:29\n  --> main.blood:17:29\n   |\n17 |     let mut encoded = String::new()\n"
+                }
+              ],
+              "wall_s": 7.74
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.073,
+                  "comp_ms": 224.7,
+                  "tokens": 239,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `u32.from` (main.blood) at main.blood:10:27\n  --> main.blood:10:27\n   |\n10 |                 crc ^= u32::from(b) << 24\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.094,
+                  "comp_ms": 208.8,
+                  "tokens": 239,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `u32.from` (main.blood) at main.blood:10:27\n  --> main.blood:10:27\n   |\n10 |                 crc ^= u32::from(b) << 24\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.101,
+                  "comp_ms": 208.5,
+                  "tokens": 239,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `u32.from` (main.blood) at main.blood:10:27\n  --> main.blood:10:27\n   |\n10 |                 crc ^= u32::from(b) << 24\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.094,
+                  "comp_ms": 211.8,
+                  "tokens": 239,
+                  "diag_snippet": "[load] rejected syntax_error: a path uses dots: `u32.from` (main.blood) at main.blood:10:27\n  --> main.blood:10:27\n   |\n10 |                 crc ^= u32::from(b) << 24\n"
+                }
+              ],
+              "wall_s": 9.22
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.523,
+                  "comp_ms": 228.2,
+                  "tokens": 292,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `str`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:6:26\n --> main.blood:6:26\n  |\n6 |         let strings: Vec<&str> = [\"{[()]}\", \"{[(])}\", \"\", \"(([]"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.567,
+                  "comp_ms": 212.7,
+                  "tokens": 293,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `str`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:6:26\n --> main.blood:6:26\n  |\n6 |         let strings: Vec<&str> = vec![\"{[()]}\", \"{[(])}\", \"\", \""
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.608,
+                  "comp_ms": 234.5,
+                  "tokens": 293,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `str`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:6:26\n --> main.blood:6:26\n  |\n6 |         let strings: Vec<&str> = vec![\"{[()]}\", \"{[(])}\", \"\", \""
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.636,
+                  "comp_ms": 202.4,
+                  "tokens": 293,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `str`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:6:26\n --> main.blood:6:26\n  |\n6 |         let strings: Vec<&str> = vec![\"{[()]}\", \"{[(])}\", \"\", \""
+                }
+              ],
+              "wall_s": 11.22
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 4.803,
+                  "comp_ms": 205.9,
+                  "tokens": 556,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:6:13\n --> main.blood:6:13\n  |\n6 |         let mut buffer: Vec<i64> = Vec.filled<i64>(4, -1)\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 4.839,
+                  "comp_ms": 207.0,
+                  "tokens": 555,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:7:13\n --> main.blood:7:13\n  |\n7 |         let mut head: u64 = 0\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 4.831,
+                  "comp_ms": 221.9,
+                  "tokens": 552,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:11:9\n  --> main.blood:11:9\n   |\n11 |         fn push(buffer: &mut Vec<i64>, head: &mut u64, count: &mut u64, value: i64) {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 4.904,
+                  "comp_ms": 208.9,
+                  "tokens": 555,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:7:13\n --> main.blood:7:13\n  |\n7 |         let mut head: u64 = 0\n"
+                }
+              ],
+              "wall_s": 20.22
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.481,
+                  "comp_ms": 220.5,
+                  "tokens": 285,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:6:13\n --> main.blood:6:13\n  |\n6 |         let mut sum_a: i64 = 0\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.46,
+                  "comp_ms": 210.5,
+                  "tokens": 283,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `str`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:13:28\n  --> main.blood:13:28\n   |\n13 |             let parts: Vec<&str> = record.split(\"=\").colle"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.472,
+                  "comp_ms": 210.5,
+                  "tokens": 283,
+                  "diag_snippet": "[load] rejected syntax_error: `if let` is written with `is`: `if value is .Some(x) { .. }` (main.blood) at main.blood:18:24\n  --> main.blood:18:24\n   |\n18 |                     if let Some(value) = try std.num.parse_i64(value_str) {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.574,
+                  "comp_ms": 216.9,
+                  "tokens": 293,
+                  "diag_snippet": "[load] rejected syntax_error: `if let` is written with `is`: `if value is .Some(x) { .. }` (main.blood) at main.blood:19:28\n  --> main.blood:19:28\n   |\n19 |                         if let Some(value) = try std.num.parse_i64(value_str) {\n"
+                }
+              ],
+              "wall_s": 10.85
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.9,
+                  "comp_ms": 220.1,
+                  "tokens": 335,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no macros: a list is written `[1, 2, 3]` (main.blood) at main.blood:6:46\n --> main.blood:6:46\n  |\n6 |         let graph: Vec<Vec<(u64, u64)>> = vec![\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.907,
+                  "comp_ms": 219.0,
+                  "tokens": 335,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no macros: a list is written `[1, 2, 3]` (main.blood) at main.blood:6:46\n --> main.blood:6:46\n  |\n6 |         let graph: Vec<Vec<(u64, u64)>> = vec![\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.925,
+                  "comp_ms": 213.8,
+                  "tokens": 335,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no macros: a list is written `[1, 2, 3]` (main.blood) at main.blood:6:46\n --> main.blood:6:46\n  |\n6 |         let graph: Vec<Vec<(u64, u64)>> = vec![\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.934,
+                  "comp_ms": 214.7,
+                  "tokens": 335,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no macros: a list is written `[1, 2, 3]` (main.blood) at main.blood:6:46\n --> main.blood:6:46\n  |\n6 |         let graph: Vec<Vec<(u64, u64)>> = vec![\n"
+                }
+              ],
+              "wall_s": 12.54
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.653,
+                  "comp_ms": 578.3,
+                  "tokens": 302,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.23
+            }
+          ]
+        }
+      },
+      "rattle_static_arms": {
+        "rattle_zero": {
+          "skill_guided": false,
+          "n_tasks": 8,
+          "mean_rubric_score": 2,
+          "max_rubric_score": 7,
+          "strict_conformant": 0,
+          "strict_conformant_pct": 0.0,
+          "episodes": [
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T01_lower_bound",
+              "llm_s": 7.419,
+              "tokens": 871
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T02_rle_codec",
+              "llm_s": 4.224,
+              "tokens": 497
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T03_crc32_ieee",
+              "llm_s": 5.564,
+              "tokens": 651
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T04_brackets",
+              "llm_s": 6.321,
+              "tokens": 743
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T05_ring_buffer",
+              "llm_s": 7.715,
+              "tokens": 905
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T06_kv_sum",
+              "llm_s": 4.798,
+              "tokens": 562
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T07_dijkstra",
+              "llm_s": 13.696,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T08_sat_arith",
+              "llm_s": 4.758,
+              "tokens": 551
+            }
+          ]
+        },
+        "rattle_skill": {
+          "skill_guided": true,
+          "n_tasks": 8,
+          "mean_rubric_score": 5.88,
+          "max_rubric_score": 7,
+          "strict_conformant": 1,
+          "strict_conformant_pct": 12.5,
+          "episodes": [
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T01_lower_bound",
+              "llm_s": 5.913,
+              "tokens": 683
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T02_rle_codec",
+              "llm_s": 5.384,
+              "tokens": 630
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T03_crc32_ieee",
+              "llm_s": 5.892,
+              "tokens": 689
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 5,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T04_brackets",
+              "llm_s": 13.713,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T05_ring_buffer",
+              "llm_s": 7.206,
+              "tokens": 838
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": true,
+              "task_id": "T06_kv_sum",
+              "llm_s": 5.959,
+              "tokens": 696
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T07_dijkstra",
+              "llm_s": 4.761,
+              "tokens": 553
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T08_sat_arith",
+              "llm_s": 3.349,
+              "tokens": 387
+            }
+          ]
+        }
+      }
+    },
+    "qwen3_8b": {
+      "live_arms": {
+        "cpp_zero": {
+          "lang": "cpp",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 7,
+          "pass_at_1_pct": 87.5,
+          "pass_at_4": 7,
+          "pass_at_4_pct": 87.5,
+          "mean_turns_when_passed": 1,
+          "median_wall_s": 3.33,
+          "median_comp_ms": 805.2,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 13.37,
+                  "comp_ms": 826.2,
+                  "tokens": 193,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 14.2
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.824,
+                  "comp_ms": 773.7,
+                  "tokens": 200,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.6
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.846,
+                  "comp_ms": 828.2,
+                  "tokens": 202,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.67
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.168,
+                  "comp_ms": 747.3,
+                  "tokens": 240,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.92
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "runtime_error",
+                  "llm_s": 2.558,
+                  "comp_ms": 798.8,
+                  "tokens": 284,
+                  "diag_snippet": "exit=2147483651\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "runtime_error",
+                  "llm_s": 2.729,
+                  "comp_ms": 799.6,
+                  "tokens": 294,
+                  "diag_snippet": "exit=2147483651\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "runtime_error",
+                  "llm_s": 2.753,
+                  "comp_ms": 800.2,
+                  "tokens": 294,
+                  "diag_snippet": "exit=2147483651\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "runtime_error",
+                  "llm_s": 2.779,
+                  "comp_ms": 805.2,
+                  "tokens": 294,
+                  "diag_snippet": "exit=2147483651\n"
+                }
+              ],
+              "wall_s": 14.02
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.36,
+                  "comp_ms": 986.3,
+                  "tokens": 258,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.35
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 3.558,
+                  "comp_ms": 933.5,
+                  "tokens": 391,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 4.49
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.478,
+                  "comp_ms": 829.1,
+                  "tokens": 270,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.31
+            }
+          ]
+        },
+        "java_zero": {
+          "lang": "java",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 5,
+          "pass_at_1_pct": 62.5,
+          "pass_at_4": 6,
+          "pass_at_4_pct": 75.0,
+          "mean_turns_when_passed": 1.17,
+          "median_wall_s": 2.54,
+          "median_comp_ms": 396.7,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.738,
+                  "comp_ms": 371.3,
+                  "tokens": 188,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.11
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.494,
+                  "comp_ms": 401.6,
+                  "tokens": 162,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.9
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.961,
+                  "comp_ms": 389.0,
+                  "tokens": 217,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.35
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.01,
+                  "comp_ms": 468.5,
+                  "tokens": 222,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.48
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.064,
+                  "comp_ms": 272.5,
+                  "tokens": 228,
+                  "diag_snippet": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T05_ring_buffer\\Main.java:7: error: illegal start of expression\n        void push(int x) {\n        ^\nG:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.165,
+                  "comp_ms": 267.6,
+                  "tokens": 228,
+                  "diag_snippet": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T05_ring_buffer\\Main.java:7: error: illegal start of expression\n        void push(int x) {\n        ^\nG:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.198,
+                  "comp_ms": 266.8,
+                  "tokens": 228,
+                  "diag_snippet": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T05_ring_buffer\\Main.java:7: error: illegal start of expression\n        void push(int x) {\n        ^\nG:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.226,
+                  "comp_ms": 279.6,
+                  "tokens": 228,
+                  "diag_snippet": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T05_ring_buffer\\Main.java:7: error: illegal start of expression\n        void push(int x) {\n        ^\nG:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T"
+                }
+              ],
+              "wall_s": 9.74
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.171,
+                  "comp_ms": 428.5,
+                  "tokens": 234,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.6
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": true,
+              "pass_turn": 2,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "runtime_error",
+                  "llm_s": 3.857,
+                  "comp_ms": 518.9,
+                  "tokens": 426,
+                  "diag_snippet": "exit=1\nException in thread \"main\" java.lang.NullPointerException: Cannot load from int array because the return value of \"java.util.PriorityQueue.peek()\" is null\n\tat Main.main(Main.java:31)\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "pass",
+                  "llm_s": 8.56,
+                  "comp_ms": 513.1,
+                  "tokens": 440,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 13.45
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.789,
+                  "comp_ms": 267.5,
+                  "tokens": 303,
+                  "diag_snippet": "G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\java_zero\\T08_sat_arith\\Main.java:3: error: integer number too large\n        long[] a = {9223372036854775800, -9223372036854775800, 100, 9223372036854775807, -9223372036854775808};\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 3.042,
+                  "comp_ms": 398.0,
+                  "tokens": 312,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 2.347,
+                  "comp_ms": 396.7,
+                  "tokens": 240,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 2.359,
+                  "comp_ms": 426.4,
+                  "tokens": 240,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                }
+              ],
+              "wall_s": 12.03
+            }
+          ]
+        },
+        "rust_zero": {
+          "lang": "rust",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 5,
+          "pass_at_1_pct": 62.5,
+          "pass_at_4": 6,
+          "pass_at_4_pct": 75.0,
+          "mean_turns_when_passed": 1.17,
+          "median_wall_s": 3.12,
+          "median_comp_ms": 146.4,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.56,
+                  "comp_ms": 157.1,
+                  "tokens": 165,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.72
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 2,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.632,
+                  "comp_ms": 77.9,
+                  "tokens": 178,
+                  "diag_snippet": "error[E0308]: mismatched types\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\rust_zero\\T02_rle_codec\\sol.rs:6:9\n  |\n6 |     for &current_char in s.chars().skip(1) {\n  |         ^^^^^^^^^^^^^    ----------------- this is an"
+                },
+                {
+                  "turn": 2,
+                  "status": "pass",
+                  "llm_s": 1.698,
+                  "comp_ms": 213.0,
+                  "tokens": 177,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.62
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.601,
+                  "comp_ms": 58.9,
+                  "tokens": 171,
+                  "diag_snippet": "error: literal out of range for `i32`\n --> G:\\ANTIGRAVITY\\Systems-Lang-Study\\.cache\\rq5_work\\qwen3_8b\\rust_zero\\T03_crc32_ieee\\sol.rs:4:23\n  |\n4 |         let mut crc = 0xFFFFFFFF;\n  |                       ^^^^^^^^^^\n  |\n  = note: the lite"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 8.078,
+                  "comp_ms": 156.1,
+                  "tokens": 170,
+                  "diag_snippet": "Expected:\n0\n3904355907\n3421780262\n3205612991\n273618351\nGot:\n0\n3644098607\n3943107474\n3669179030\n3663707221"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 1.657,
+                  "comp_ms": 146.4,
+                  "tokens": 170,
+                  "diag_snippet": "Expected:\n0\n3904355907\n3421780262\n3205612991\n273618351\nGot:\n0\n3644098607\n3943107474\n3669179030\n3663707221"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 1.645,
+                  "comp_ms": 150.5,
+                  "tokens": 170,
+                  "diag_snippet": "Expected:\n0\n3904355907\n3421780262\n3205612991\n273618351\nGot:\n0\n3644098607\n3943107474\n3669179030\n3663707221"
+                }
+              ],
+              "wall_s": 13.5
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.727,
+                  "comp_ms": 165.3,
+                  "tokens": 188,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 1.89
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.878,
+                  "comp_ms": 146.4,
+                  "tokens": 316,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.02
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 1.885,
+                  "comp_ms": 211.6,
+                  "tokens": 206,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 2.1
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": true,
+              "pass_turn": 1,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "pass",
+                  "llm_s": 2.898,
+                  "comp_ms": 315.1,
+                  "tokens": 316,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 3.21
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 2.126,
+                  "comp_ms": 143.8,
+                  "tokens": 229,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 2.195,
+                  "comp_ms": 137.8,
+                  "tokens": 229,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 2.269,
+                  "comp_ms": 140.4,
+                  "tokens": 229,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 2.244,
+                  "comp_ms": 140.3,
+                  "tokens": 229,
+                  "diag_snippet": "Expected:\n9223372036854775807\n-9223372036854775808\n-150\n9223372036854775807\n-9223372036854775808\nGot:\n-9223372036854775716\n9223372036854775716\n-150\n9223372036854775807\n9223372036854775807"
+                }
+              ],
+              "wall_s": 9.4
+            }
+          ]
+        },
+        "blood_zero": {
+          "lang": "blood",
+          "skill_guided": false,
+          "n_tasks": 8,
+          "pass_at_1": 0,
+          "pass_at_1_pct": 0.0,
+          "pass_at_4": 0,
+          "pass_at_4_pct": 0.0,
+          "mean_turns_when_passed": null,
+          "median_wall_s": 10.38,
+          "median_comp_ms": 215.2,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.551,
+                  "comp_ms": 209.6,
+                  "tokens": 165,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: write `T`; a parameter is borrowed unless it says `mut` or `move` (main.blood) at main.blood:1:21\n --> main.blood:1:21\n  |\n1 | fn lower_bound(arr: &[i64], key: i64) -> usize {\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.526,
+                  "comp_ms": 208.2,
+                  "tokens": 161,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:2:9\n --> main.blood:2:9\n  |\n2 |     let mut left = 0;\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.499,
+                  "comp_ms": 209.1,
+                  "tokens": 159,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&`: pass `key`; a call borrows it unless you write `mut` or `move` (main.blood) at main.blood:18:9\n  --> main.blood:18:9\n   |\n18 |     for &key in &keys {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.495,
+                  "comp_ms": 207.2,
+                  "tokens": 157,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no macros: print with `std.sys.Stdio.write_out(\"hi ${n}\\n\")?`, or `std.sys.Stdio.eprintln(s)` for stderr (main.blood) at main.blood:19:16\n  --> main.blood:19:16\n   |\n19 |         println!(\"{}\", lower_"
+                }
+              ],
+              "wall_s": 6.91
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.717,
+                  "comp_ms": 207.6,
+                  "tokens": 186,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 1.56,
+                  "comp_ms": 206.0,
+                  "tokens": 164,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 1.549,
+                  "comp_ms": 206.5,
+                  "tokens": 164,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 1.554,
+                  "comp_ms": 210.1,
+                  "tokens": 164,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 7.21
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 1.971,
+                  "comp_ms": 204.4,
+                  "tokens": 216,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.02,
+                  "comp_ms": 225.0,
+                  "tokens": 216,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.072,
+                  "comp_ms": 216.0,
+                  "tokens": 216,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.06,
+                  "comp_ms": 212.8,
+                  "tokens": 216,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 8.99
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.387,
+                  "comp_ms": 231.8,
+                  "tokens": 262,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.469,
+                  "comp_ms": 225.1,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.493,
+                  "comp_ms": 224.6,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.54,
+                  "comp_ms": 241.3,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 10.82
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 3.513,
+                  "comp_ms": 219.9,
+                  "tokens": 378,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 3.54,
+                  "comp_ms": 218.7,
+                  "tokens": 378,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 3.68,
+                  "comp_ms": 229.9,
+                  "tokens": 378,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 3.673,
+                  "comp_ms": 209.1,
+                  "tokens": 378,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 15.29
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.393,
+                  "comp_ms": 216.8,
+                  "tokens": 258,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.417,
+                  "comp_ms": 212.4,
+                  "tokens": 258,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.428,
+                  "comp_ms": 204.0,
+                  "tokens": 258,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.454,
+                  "comp_ms": 210.5,
+                  "tokens": 258,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 10.54
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 3.539,
+                  "comp_ms": 225.9,
+                  "tokens": 385,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <iostream>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 3.763,
+                  "comp_ms": 228.2,
+                  "tokens": 385,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <iostream>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 3.802,
+                  "comp_ms": 217.3,
+                  "tokens": 385,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <iostream>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 3.814,
+                  "comp_ms": 216.3,
+                  "tokens": 385,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <iostream>\n"
+                }
+              ],
+              "wall_s": 15.81
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.303,
+                  "comp_ms": 228.2,
+                  "tokens": 242,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.308,
+                  "comp_ms": 208.8,
+                  "tokens": 242,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.343,
+                  "comp_ms": 214.4,
+                  "tokens": 242,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.382,
+                  "comp_ms": 233.5,
+                  "tokens": 242,
+                  "diag_snippet": "[load] rejected syntax_error: a comment starts with `//` (main.blood) at main.blood:1:1\n --> main.blood:1:1\n  |\n1 | #include <stdio.h>\n"
+                }
+              ],
+              "wall_s": 10.23
+            }
+          ]
+        },
+        "blood_skill": {
+          "lang": "blood",
+          "skill_guided": true,
+          "n_tasks": 8,
+          "pass_at_1": 0,
+          "pass_at_1_pct": 0.0,
+          "pass_at_4": 1,
+          "pass_at_4_pct": 12.5,
+          "mean_turns_when_passed": 4,
+          "median_wall_s": 13.36,
+          "median_comp_ms": 218.3,
+          "episodes": [
+            {
+              "task_id": "T01_lower_bound",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.656,
+                  "comp_ms": 230.5,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:9:9\n --> main.blood:9:9\n  |\n9 |         fn lower_bound(arr: Vec<u64>, key: u64) -> u64 {\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.573,
+                  "comp_ms": 210.1,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:9:9\n --> main.blood:9:9\n  |\n9 |         fn lower_bound(arr: Vec<u64>, key: u64) -> u64 {\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.575,
+                  "comp_ms": 206.1,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:9:9\n --> main.blood:9:9\n  |\n9 |         fn lower_bound(arr: Vec<u64>, key: u64) -> u64 {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.634,
+                  "comp_ms": 211.5,
+                  "tokens": 261,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:9:9\n --> main.blood:9:9\n  |\n9 |         fn lower_bound(arr: Vec<u64>, key: u64) -> u64 {\n"
+                }
+              ],
+              "wall_s": 11.3
+            },
+            {
+              "task_id": "T02_rle_codec",
+              "passed": true,
+              "pass_turn": 4,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.154,
+                  "comp_ms": 227.0,
+                  "tokens": 221,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:8:17\n --> main.blood:8:17\n  |\n8 |             let mut prev_char = input.byte(0)\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.125,
+                  "comp_ms": 221.1,
+                  "tokens": 219,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:10:17\n  --> main.blood:10:17\n   |\n10 |             let mut result = std.bytes.Bytes.new()\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.155,
+                  "comp_ms": 96.7,
+                  "tokens": 218,
+                  "diag_snippet": "[check] rejected untyped_literal: the literal has no type from its slot: annotate the binding, field, or parameter with a type that fits every operand (sol.main) at main.blood:14:30 (expr 39)\n  --> main.blood:14:30\n   |\n14 |                "
+                },
+                {
+                  "turn": 4,
+                  "status": "pass",
+                  "llm_s": 2.214,
+                  "comp_ms": 561.3,
+                  "tokens": 222,
+                  "diag_snippet": ""
+                }
+              ],
+              "wall_s": 9.76
+            },
+            {
+              "task_id": "T03_crc32_ieee",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.146,
+                  "comp_ms": 225.1,
+                  "tokens": 217,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:8:17\n --> main.blood:8:17\n  |\n8 |             let mut crc = 0xFFFFFFFF\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.118,
+                  "comp_ms": 211.2,
+                  "tokens": 216,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:11:21\n  --> main.blood:11:21\n   |\n11 |                 let mut temp = crc ^ (byte as u32)\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.119,
+                  "comp_ms": 207.9,
+                  "tokens": 215,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `as` cast operator; use `.to_u32()` instead (main.blood) at main.blood:11:40\n  --> main.blood:11:40\n   |\n11 |                 let temp = crc ^ (byte as u32)\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.138,
+                  "comp_ms": 207.3,
+                  "tokens": 215,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `as` cast operator; use `.to_i64()` instead (main.blood) at main.blood:22:30\n  --> main.blood:22:30\n   |\n22 |             out.push_i64(crc as i64)\n"
+                }
+              ],
+              "wall_s": 9.38
+            },
+            {
+              "task_id": "T04_brackets",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 2.53,
+                  "comp_ms": 229.4,
+                  "tokens": 263,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:9:17\n --> main.blood:9:17\n  |\n9 |             let mut balanced = true\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 2.516,
+                  "comp_ms": 97.4,
+                  "tokens": 262,
+                  "diag_snippet": "[check] rejected type_mismatch: found `str`; a `for` walks an array, a slice, a `Vec` or an `Iter` (sol.main) at main.blood:10:22 (expr 20)\n  --> main.blood:10:22\n   |\n10 |             for c in s {\nerror: 1 definition(s) refused\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 2.621,
+                  "comp_ms": 98.4,
+                  "tokens": 262,
+                  "diag_snippet": "[check] rejected convention_mismatch: `std.Vec.push` takes argument 2 by `move`, but this argument is `view`; the callee keeps this argument: write `move` on it, or `.clone()` it (sol.main) at main.blood:12:32 (expr 37)\n  --> main.blood:12:"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 2.669,
+                  "comp_ms": 94.9,
+                  "tokens": 263,
+                  "diag_snippet": "[check] rejected type_mismatch: expected `u8`, found `str` (sol.main) at main.blood:12:37 (expr 37)\n  --> main.blood:12:37\n   |\n12 |                     stack.push(move c)\nerror: 1 definition(s) refused\n"
+                }
+              ],
+              "wall_s": 10.86
+            },
+            {
+              "task_id": "T05_ring_buffer",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 5.87,
+                  "comp_ms": 220.0,
+                  "tokens": 611,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:11:9\n  --> main.blood:11:9\n   |\n11 |         fn push(buf: &mut Vec<i64>, head: &mut u64, tail: &mut u64, size: &mut u64, x: i64) {\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 6.03,
+                  "comp_ms": 222.5,
+                  "tokens": 607,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&mut`: pass `mut head` to a parameter declared `mut` (main.blood) at main.blood:11:19\n  --> main.blood:11:19\n   |\n11 |         push(buf, &mut head, &mut tail, &mut size, 10)\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 5.682,
+                  "comp_ms": 206.9,
+                  "tokens": 553,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `&mut`: put `mut` before the name, `mut buf: Vec`, here and at the call (main.blood) at main.blood:36:14\n  --> main.blood:36:14\n   |\n36 | fn push(buf: &mut Vec<i64>, mut head: u64, mut tail: u64, m"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 5.66,
+                  "comp_ms": 207.6,
+                  "tokens": 551,
+                  "diag_snippet": "[load] rejected syntax_error: Blood has no `as` cast operator; use `.to_u64()` instead (Blood uses `u64`, not `usize`) (main.blood) at main.blood:38:18\n  --> main.blood:38:18\n   |\n38 |         buf[tail as usize] = x\n"
+                }
+              ],
+              "wall_s": 24.1
+            },
+            {
+              "task_id": "T06_kv_sum",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "wrong_output",
+                  "llm_s": 4.215,
+                  "comp_ms": 643.5,
+                  "tokens": 431,
+                  "diag_snippet": "Expected:\n115 25\n42 100\nGot:\n157 125"
+                },
+                {
+                  "turn": 2,
+                  "status": "wrong_output",
+                  "llm_s": 4.221,
+                  "comp_ms": 466.1,
+                  "tokens": 431,
+                  "diag_snippet": "Expected:\n115 25\n42 100\nGot:\n157 125"
+                },
+                {
+                  "turn": 3,
+                  "status": "wrong_output",
+                  "llm_s": 4.365,
+                  "comp_ms": 516.8,
+                  "tokens": 431,
+                  "diag_snippet": "Expected:\n115 25\n42 100\nGot:\n157 125"
+                },
+                {
+                  "turn": 4,
+                  "status": "wrong_output",
+                  "llm_s": 4.45,
+                  "comp_ms": 493.8,
+                  "tokens": 431,
+                  "diag_snippet": "Expected:\n115 25\n42 100\nGot:\n157 125"
+                }
+              ],
+              "wall_s": 19.43
+            },
+            {
+              "task_id": "T07_dijkstra",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 3.561,
+                  "comp_ms": 220.2,
+                  "tokens": 365,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:6:13\n --> main.blood:6:13\n  |\n6 |         let mut dist: Vec<i64> = Vec.filled<i64>(7, std.i64.MAX)\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 3.631,
+                  "comp_ms": 207.8,
+                  "tokens": 364,
+                  "diag_snippet": "[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (main.blood) at main.blood:20:13\n  --> main.blood:20:13\n   |\n20 |         let mut heap = std.heap.Heap.new()\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 3.672,
+                  "comp_ms": 225.2,
+                  "tokens": 363,
+                  "diag_snippet": "[load] rejected unbound_name: std.heap.Heap (main.blood) at main.blood:20:20\n  --> main.blood:20:20\n   |\n20 |         let heap = std.heap.Heap.new()\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 3.673,
+                  "comp_ms": 216.6,
+                  "tokens": 363,
+                  "diag_snippet": "[load] rejected unbound_name: std.heap.Heap (main.blood) at main.blood:20:20\n  --> main.blood:20:20\n   |\n20 |         let heap = std.heap.Heap.new()\n"
+                }
+              ],
+              "wall_s": 15.41
+            },
+            {
+              "task_id": "T08_sat_arith",
+              "passed": false,
+              "pass_turn": null,
+              "turns": [
+                {
+                  "turn": 1,
+                  "status": "compile_error",
+                  "llm_s": 4.237,
+                  "comp_ms": 250.5,
+                  "tokens": 429,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:35:5\n  --> main.blood:35:5\n   |\n35 |     fn sat_add(a: i64, b: i64) -> i64 {\n"
+                },
+                {
+                  "turn": 2,
+                  "status": "compile_error",
+                  "llm_s": 4.244,
+                  "comp_ms": 215.6,
+                  "tokens": 429,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:35:5\n  --> main.blood:35:5\n   |\n35 |     fn sat_add(a: i64, b: i64) -> i64 {\n"
+                },
+                {
+                  "turn": 3,
+                  "status": "compile_error",
+                  "llm_s": 4.276,
+                  "comp_ms": 238.1,
+                  "tokens": 429,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:35:5\n  --> main.blood:35:5\n   |\n35 |     fn sat_add(a: i64, b: i64) -> i64 {\n"
+                },
+                {
+                  "turn": 4,
+                  "status": "compile_error",
+                  "llm_s": 4.385,
+                  "comp_ms": 206.1,
+                  "tokens": 429,
+                  "diag_snippet": "[load] rejected syntax_error: unsupported word in this position: fn (main.blood) at main.blood:35:5\n  --> main.blood:35:5\n   |\n35 |     fn sat_add(a: i64, b: i64) -> i64 {\n"
+                }
+              ],
+              "wall_s": 18.06
+            }
+          ]
+        }
+      },
+      "rattle_static_arms": {
+        "rattle_zero": {
+          "skill_guided": false,
+          "n_tasks": 8,
+          "mean_rubric_score": 1.88,
+          "max_rubric_score": 7,
+          "strict_conformant": 0,
+          "strict_conformant_pct": 0.0,
+          "episodes": [
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T01_lower_bound",
+              "llm_s": 7.526,
+              "tokens": 802
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 1,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T02_rle_codec",
+              "llm_s": 15.063,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T03_crc32_ieee",
+              "llm_s": 8.007,
+              "tokens": 852
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 1,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T04_brackets",
+              "llm_s": 7.291,
+              "tokens": 778
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T05_ring_buffer",
+              "llm_s": 10.096,
+              "tokens": 1078
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 3,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T06_kv_sum",
+              "llm_s": 10.748,
+              "tokens": 1144
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T07_dijkstra",
+              "llm_s": 11.286,
+              "tokens": 1195
+            },
+            {
+              "checks": {
+                "has_targets_attr": false,
+                "has_total_attr": false,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": false,
+                "has_abbrev_pub": false,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 2,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T08_sat_arith",
+              "llm_s": 14.978,
+              "tokens": 1571
+            }
+          ]
+        },
+        "rattle_skill": {
+          "skill_guided": true,
+          "n_tasks": 8,
+          "mean_rubric_score": 6.12,
+          "max_rubric_score": 7,
+          "strict_conformant": 3,
+          "strict_conformant_pct": 37.5,
+          "episodes": [
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T01_lower_bound",
+              "llm_s": 15.458,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T02_rle_codec",
+              "llm_s": 3.568,
+              "tokens": 373
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 6,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T03_crc32_ieee",
+              "llm_s": 4.251,
+              "tokens": 438
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 7,
+              "max_score": 7,
+              "strict_conformant": true,
+              "task_id": "T04_brackets",
+              "llm_s": 2.814,
+              "tokens": 294
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 5,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T05_ring_buffer",
+              "llm_s": 15.338,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 7,
+              "max_score": 7,
+              "strict_conformant": true,
+              "task_id": "T06_kv_sum",
+              "llm_s": 5.148,
+              "tokens": 541
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": false,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": false,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 5,
+              "max_score": 7,
+              "strict_conformant": false,
+              "task_id": "T07_dijkstra",
+              "llm_s": 15.248,
+              "tokens": 1600
+            },
+            {
+              "checks": {
+                "has_targets_attr": true,
+                "has_total_attr": true,
+                "has_contract_block": true,
+                "has_antt_unicode_logic": true,
+                "has_abbrev_pub": true,
+                "has_loop_invariant": true,
+                "no_forbidden_shortcuts": true
+              },
+              "score": 7,
+              "max_score": 7,
+              "strict_conformant": true,
+              "task_id": "T08_sat_arith",
+              "llm_s": 5.578,
+              "tokens": 582
+            }
+          ]
+        }
+      }
+    }
+  }
+}

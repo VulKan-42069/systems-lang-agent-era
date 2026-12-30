@@ -1,0 +1,102 @@
+namespace k3_crc32_hash
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+priv fn run_kernel(buf: [u8], table: [u32], passes: u64) -> u64 {
+    let crc: u32 = 0xFFFFFFFF
+    let fnv: u64 = 14695981039346656037
+    let n: u64 = buf.len()
+    for _ in 0..passes {
+        for i in 0..n {
+            let b: u8 = buf[i]
+            let idx: u64 = ((crc ^ b.to_u32()) & 0xFF).to_u64()
+            crc = (crc >> 8) ^ table[idx]
+            fnv = (fnv ^ b.to_u64()).wrapping_mul(1099511628211)
+        }
+    }
+    crc = crc ^ 0xFFFFFFFF
+    (fnv ^ (crc.to_u64() << 16)) & 0x7FFFFFFFFFFFFFFF
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        let table: Vec<u32> = Vec.with_capacity<u32>(256)
+        for idx in 0..256 {
+            let c: u32 = idx.to_u32()
+            for _ in 0..8 {
+                if (c & 1) != 0 {
+                    c = 0xEDB88320 ^ (c >> 1)
+                } else {
+                    c = c >> 1
+                }
+            }
+            table.push(c)
+        }
+
+        let n: u64 = 16 * 1024 * 1024
+        let buf: Vec<u8> = Vec.with_capacity<u8>(n)
+        let s: u64 = 42424242
+        for _ in 0..n {
+            buf.push(((next_lcg(mut s) >> 32) & 0xFF).to_u8())
+        }
+
+        for _ in 0..warmup {
+            let _ = run_kernel(buf.view_of(), table.view_of(), 5).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(buf.view_of(), table.view_of(), 5).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k3_crc32_hash\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

@@ -1,0 +1,142 @@
+namespace k7_nbody_numeric
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+priv fn run_kernel(n: u64, steps: u64) -> u64 {
+    let x: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let y: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let z: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let vx: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let vy: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let vz: Vec<f64> = Vec.filled<f64>(n, 0.0)
+    let m: Vec<f64> = Vec.filled<f64>(n, 0.0)
+
+    let s: u64 = 31415926535
+    for i in 0..n {
+        x[i] = (next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5
+        y[i] = (next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5
+        z[i] = (next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5
+        vx[i] = ((next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5) * 0.1
+        vy[i] = ((next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5) * 0.1
+        vz[i] = ((next_lcg(mut s) & 0xFFFFF).to_f64() / 1048576.0 - 0.5) * 0.1
+        m[i] = 0.001 + (next_lcg(mut s) & 0xFFFF).to_f64() / 65536000.0
+    }
+
+    let dt: f64 = 0.01
+    let eps2: f64 = 0.0001
+    for _ in 0..steps {
+        for i in 0..n {
+            let xi: f64 = x[i]
+            let yi: f64 = y[i]
+            let zi: f64 = z[i]
+            let mi: f64 = m[i]
+            let vxi: f64 = vx[i]
+            let vyi: f64 = vy[i]
+            let vzi: f64 = vz[i]
+            let j: u64 = i + 1
+            while j < n {
+                let dx: f64 = xi - x[j]
+                let dy: f64 = yi - y[j]
+                let dz: f64 = zi - z[j]
+                let d2: f64 = dx * dx + dy * dy + dz * dz + eps2
+                let dist: f64 = std.f64.sqrt(d2)
+                let mag: f64 = dt / (d2 * dist)
+                let mj: f64 = m[j] * mag
+                let mi_m: f64 = mi * mag
+                vxi -= dx * mj
+                vyi -= dy * mj
+                vzi -= dz * mj
+                vx[j] = vx[j] + dx * mi_m
+                vy[j] = vy[j] + dy * mi_m
+                vz[j] = vz[j] + dz * mi_m
+                j += 1
+            }
+            vx[i] = vxi
+            vy[i] = vyi
+            vz[i] = vzi
+        }
+        for i in 0..n {
+            x[i] = x[i] + dt * vx[i]
+            y[i] = y[i] + dt * vy[i]
+            z[i] = z[i] + dt * vz[i]
+        }
+    }
+
+    let energy: f64 = 0.0
+    for i in 0..n {
+        energy += 0.5 * m[i] * (vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i])
+        let j: u64 = i + 1
+        while j < n {
+            let dx: f64 = x[i] - x[j]
+            let dy: f64 = y[i] - y[j]
+            let dz: f64 = z[i] - z[j]
+            energy -= (m[i] * m[j]) / std.f64.sqrt(dx * dx + dy * dy + dz * dz + eps2)
+            j += 1
+        }
+    }
+    let abs_e: f64 = if energy < 0.0 { -energy } else { energy }
+    (abs_e * 1000000000.0 + 0.5).to_u64()
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        for _ in 0..warmup {
+            let _ = run_kernel(256, 150).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(256, 150).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k7_nbody_numeric\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

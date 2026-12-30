@@ -1,0 +1,98 @@
+namespace k1_binary_search
+
+priv fn next_lcg(mut s: u64) -> u64 {
+    s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    s
+}
+
+priv fn push_ms(mut out: std.bytes.Bytes, ns: u64) {
+    let whole: u64 = ns / 1_000_000
+    let frac: u64 = ns % 1_000_000
+    out.push_u64(whole)
+    out.push_byte('.')
+    let d: u64 = 100_000
+    while d >= 1 {
+        out.push_byte(('0' + ((frac / d) % 10)).to_u8())
+        d /= 10
+    }
+}
+
+priv fn run_kernel(arr: [u64], max_key: u64, queries: u64) -> u64 {
+    let state: u64 = 0x9E3779B97F4A7C15
+    let acc: u64 = 0
+    let n: u64 = arr.len()
+    for _ in 0..queries {
+        let key: u64 = (next_lcg(mut state) & 0x3FFFFFFFFFFFFFFF) % max_key
+        let lo: u64 = 0
+        let hi: u64 = n
+        while lo < hi {
+            let mid: u64 = lo + ((hi - lo) >> 1)
+            if arr[mid] < key {
+                lo = mid + 1
+            } else {
+                hi = mid
+            }
+        }
+        acc = acc.wrapping_mul(31).wrapping_add(lo) & 0x7FFFFFFFFFFFFFFF
+    }
+    acc
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let warmup: u64 = 3
+        let iters: u64 = 15
+        let ai: u64 = 0
+        while ai + 1 < args.len() {
+            if args[ai] == "--warmup" {
+                warmup = (try std.num.parse_u64(args[ai + 1])).ok() ?? 3
+                ai += 2
+            } else if args[ai] == "--iters" {
+                iters = (try std.num.parse_u64(args[ai + 1])).ok() ?? 15
+                ai += 2
+            } else {
+                ai += 1
+            }
+        }
+
+        let n: u64 = 2_000_000
+        let q: u64 = 5_000_000
+        let arr: Vec<u64> = Vec.with_capacity<u64>(n)
+        let s: u64 = 123456789
+        let cur: u64 = 7
+        for _ in 0..n {
+            cur += (next_lcg(mut s) & 15) + 1
+            arr.push(cur)
+        }
+        let max_key: u64 = arr[n - 1] + 10
+
+        for _ in 0..warmup {
+            let _ = run_kernel(arr.view_of(), max_key, q).black_box()
+        }
+
+        let times: Vec<u64> = Vec.with_capacity<u64>(iters)
+        let checksum: u64 = 0
+        for _ in 0..iters {
+            let t0: u64 = std.perf.now_ns()
+            checksum = run_kernel(arr.view_of(), max_key, q).black_box()
+            let t1: u64 = std.perf.now_ns()
+            times.push(t1 - t0)
+        }
+
+        let out = std.bytes.Bytes.with_capacity(512)
+        out.push_str("{\"kernel\":\"k1_binary_search\",\"lang\":\"blood\",\"checksum\":")
+        out.push_u64(checksum)
+        out.push_str(",\"warmup\":")
+        out.push_u64(warmup)
+        out.push_str(",\"iters\":")
+        out.push_u64(iters)
+        out.push_str(",\"times_ms\":[")
+        for i in 0..times.len() {
+            if i > 0 { out.push_byte(',') }
+            push_ms(mut out, times[i])
+        }
+        out.push_str("]}\n")
+        std.sys.Stdio.write_out(out.view_of())?
+    }
+}

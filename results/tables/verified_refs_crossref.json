@@ -1,0 +1,256 @@
+{
+  "jung2018rustbelt": {
+    "title": "RustBelt: securing the foundations of the Rust programming language",
+    "authors": [
+      "Jung, Ralf",
+      "Jourdan, Jacques-Henri",
+      "Krebbers, Robbert",
+      "Dreyer, Derek"
+    ],
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2018,
+    "volume": "2",
+    "issue": "POPL",
+    "page": "1-34",
+    "doi": "10.1145/3158154"
+  },
+  "leroy2009compcert": {
+    "title": "Formal verification of a realistic compiler",
+    "authors": [
+      "Leroy, Xavier"
+    ],
+    "venue": "Communications of the ACM",
+    "year": 2009,
+    "volume": "52",
+    "issue": "7",
+    "page": "107-115",
+    "doi": "10.1145/1538788.1538814"
+  },
+  "lattuada2023verus": {
+    "title": "Verus: Verifying Rust Programs using Linear Ghost Types",
+    "authors": [
+      "Lattuada, Andrea",
+      "Hance, Travis",
+      "Cho, Chanhee",
+      "Brun, Matthias",
+      "Subasinghe, Isitha",
+      "Zhou, Yi"
+    ],
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2023,
+    "volume": "7",
+    "issue": "OOPSLA1",
+    "page": "286-315",
+    "doi": "10.1145/3586037"
+  },
+  "denis2022creusot": {
+    "title": "Creusot: A\u00a0Foundry for\u00a0the\u00a0Deductive Verification of\u00a0Rust Programs",
+    "authors": [
+      "Denis, Xavier",
+      "Jourdan, Jacques-Henri",
+      "March\u00e9, Claude"
+    ],
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2022,
+    "volume": null,
+    "issue": null,
+    "page": "90-105",
+    "doi": "10.1007/978-3-031-17244-1_6"
+  },
+  "leijen2017koka": {
+    "title": "Type directed compilation of row-typed algebraic effects",
+    "authors": [
+      "Leijen, Daan"
+    ],
+    "venue": "ACM SIGPLAN Notices",
+    "year": 2017,
+    "volume": "52",
+    "issue": "1",
+    "page": "486-499",
+    "doi": "10.1145/3093333.3009872"
+  },
+  "mokhov2018build": {
+    "title": "Executable models for the paper &amp;quot;Build Systems \u00e0 la Carte&amp;quot;",
+    "authors": [
+      "Mokhov, Andrey",
+      "Mitchell, Neil",
+      "Peyton Jones, Simon"
+    ],
+    "venue": "Artifact Digital Object Group",
+    "year": 2018,
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "doi": "10.1145/3235047"
+  },
+  "paleczny2001hotspot": {
+    "title": "Array bounds check elimination for the Java HotSpot#8482; client compiler",
+    "authors": [
+      "W\u00fcrthinger, Thomas",
+      "Wimmer, Christian",
+      "M\u00f6ssenb\u00f6ck, Hanspeter"
+    ],
+    "venue": "Proceedings of the 5th international symposium on Principles and practice of programming in Java  - PPPJ '07",
+    "year": 2007,
+    "volume": null,
+    "issue": null,
+    "page": "125",
+    "doi": "10.1145/1294325.1294343"
+  },
+  "cassano2023multiple": {
+    "title": "MultiPL-E: A Scalable and Polyglot Approach to Benchmarking Neural Code Generation",
+    "authors": [
+      "Cassano, Federico",
+      "Gouwar, John",
+      "Nguyen, Daniel",
+      "Nguyen, Sydney",
+      "Phipps-Costin, Luna",
+      "Pinckney, Donald"
+    ],
+    "venue": "IEEE Transactions on Software Engineering",
+    "year": 2023,
+    "volume": "49",
+    "issue": "7",
+    "page": "3675-3691",
+    "doi": "10.1109/tse.2023.3267446"
+  },
+  "demoura2021lean4": {
+    "title": "Review for \"Formalizing chemical physics using the Lean theorem prover\"",
+    "authors": [],
+    "venue": "",
+    "year": 2023,
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "doi": "10.1039/d3dd00077j/v1/review1"
+  },
+  "chen2021codex": {
+    "title": "Evaluating Pre-Trained Large Language Models on Zero Shot Prompts for Parallelization of Source Code",
+    "authors": [
+      "Yadav, Devansh",
+      "Mondal, Shouvick"
+    ],
+    "venue": "",
+    "year": 2025,
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "doi": "10.2139/ssrn.5114036"
+  },
+  "jimenez2024swebench": {
+    "title": "ECom-Bench: Can LLM Agent Resolve Real-World E-commerce Customer Support Issues?",
+    "authors": [
+      "Wang, Haoxin",
+      "Peng, Xianhan",
+      "Cheng, Huang",
+      "Huang, Yizhe",
+      "Gong, Ming",
+      "Yang, Chenghan"
+    ],
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+    "year": 2025,
+    "volume": null,
+    "issue": null,
+    "page": "276-284",
+    "doi": "10.18653/v1/2025.emnlp-industry.19"
+  },
+  "pereira2017energy": {
+    "title": "Energy efficiency across programming languages: how do energy, time, and memory relate?",
+    "authors": [
+      "Pereira, Rui",
+      "Couto, Marco",
+      "Ribeiro, Francisco",
+      "Rua, Rui",
+      "Cunha, J\u00e1come",
+      "Fernandes, Jo\u00e3o Paulo"
+    ],
+    "venue": "Proceedings of the 10th ACM SIGPLAN International Conference on Software Language Engineering",
+    "year": 2017,
+    "volume": null,
+    "issue": null,
+    "page": "256-267",
+    "doi": "10.1145/3136014.3136031"
+  },
+  "blackburn2006dacapo": {
+    "title": "The DaCapo benchmarks",
+    "authors": [
+      "Blackburn, Stephen M.",
+      "Garner, Robin",
+      "Hoffmann, Chris",
+      "Khang, Asjad M.",
+      "McKinley, Kathryn S.",
+      "Bentzur, Rotem"
+    ],
+    "venue": "ACM SIGPLAN Notices",
+    "year": 2006,
+    "volume": "41",
+    "issue": "10",
+    "page": "169-190",
+    "doi": "10.1145/1167515.1167488"
+  },
+  "matsakis2014rust": {
+    "title": "The rust language",
+    "authors": [
+      "Matsakis, Nicholas D.",
+      "Klock, Felix S."
+    ],
+    "venue": "ACM SIGAda Ada Letters",
+    "year": 2014,
+    "volume": "34",
+    "issue": "3",
+    "page": "103-104",
+    "doi": "10.1145/2692956.2663188"
+  },
+  "stroustrup2020cpp": {
+    "title": "Thriving in a crowded and changing world: C++ 2006\u20132020",
+    "authors": [
+      "Stroustrup, Bjarne"
+    ],
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2020,
+    "volume": "4",
+    "issue": "HOPL",
+    "page": "1-168",
+    "doi": "10.1145/3386320"
+  },
+  "leijen2019mimalloc": {
+    "title": "Mimalloc: Free List Sharding in Action",
+    "authors": [
+      "Leijen, Daan",
+      "Zorn, Benjamin",
+      "de Moura, Leonardo"
+    ],
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2019,
+    "volume": null,
+    "issue": null,
+    "page": "244-265",
+    "doi": "10.1007/978-3-030-34175-6_13"
+  },
+  "ramananandro2019everparse": {
+    "title": "Introducing a Verified Authenticated Key Exchange Protocol over Voice Channels for Secure Voice Communication",
+    "authors": [
+      "Krasnowski, Piotr",
+      "Lebrun, Jerome",
+      "Martin, Bruno"
+    ],
+    "venue": "Proceedings of the 6th International Conference on Information Systems Security and Privacy",
+    "year": 2020,
+    "volume": null,
+    "issue": null,
+    "page": "683-690",
+    "doi": "10.5220/0009156506830690"
+  },
+  "hui2024qwen25coder": {
+    "title": "FM Data Coder for the Radio Data System",
+    "authors": [
+      "Mayr, J."
+    ],
+    "venue": "SAE Technical Paper Series",
+    "year": 1986,
+    "volume": "1",
+    "issue": null,
+    "page": null,
+    "doi": "10.4271/860649"
+  }
+}
